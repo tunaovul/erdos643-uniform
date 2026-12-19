@@ -133,3 +133,22 @@ ranges and the programs are those of E. It differs from E as follows.
 - Display math was rewritten from `\[ \]` to `$$`, braces as `\lbrace` and `\rbrace`, the starred
   subscripts as `\ast`, and `<` before a letter as `\lt`, so that GitHub renders the formulas. The
   sections were numbered and the labels PROVED and COMPUTED removed. The labels (2) to (14) are kept.
+
+## Fresh read of EXTENSION_K4.md
+
+[review_K4.md](review_K4.md) is a further report, written on 19 December 2026 by a session that had
+written neither the texts nor the rewrite. It compared EXTENSION_K4.md with E word by word and
+re-derived the repaired passages of Part I. Its verdict is "ready after listed fixes", and its items
+are worked in as follows. None of them changes a range, a constant, an inequality or a program.
+
+- Section 7.3: two missing complements share at most one point, so their differences are triples or pairs and a common completion of the differences is a singleton or a pair. The text had called the differences singletons or pairs (item 1).
+- Section 3: the bound with exact binomial counts is cited as the intermediate inequality in the proof of Lemma 17 of EXTENSION.md, and one sentence says that this proof does not use the assumption $k\ge10^4$ of its section (item 2).
+- Section 3, persistence of positive tests: $249,128,289,641,1403$ are now said to be the smallest $v$ at which **ff** is used to certify larger sizes (item 3).
+- Section 4.2: $M_0$ is defined as the current upper bound for $L$, at most the trial cap 10 (item 4).
+- Section 2.2: the corresponding case in C now points to text C and to EXTENSION.md, Section 2.6 (item 5).
+- Section 6: each step is finished by Lemmas 3 and 4 of PROOF.md, not by Lemma 3 alone (item 6).
+- Section 3.2: the bold lead that repeated the heading was dropped (item 7).
+- Section 7: size 8 is settled by the complementary-pair bound, and B covers the sizes 9 to 23 (item 8).
+- Section 8: the definitions of the low and the centred margin, which E gave, are restored (item 9).
+- Section 9: a parenthesis says that the induction of Part II for $24\le n\le44$ is separate from **coarse4** (item 10).
+- Items 11 and 12 are notes and change nothing in the text.

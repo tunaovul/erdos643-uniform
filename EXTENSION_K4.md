@@ -143,7 +143,7 @@ Indeed a term at $w$ is at most one by inclusion of the link in both columns. A 
 The empty family costs zero. Let $i,j$ be a two-point cover. After removing $i$ or $j$ from members using just that point of the cover, the two sides are cross-intersecting. If a side is empty then every member uses the other cover point. A one-member side has a common point since its remaining set has size $b>0$, and is included in the second or third case below.
 
 * If neither side has a common point, each side has size at most $Bs$ by branching twice on the other side, using the triple bound. Away from $i,j$ only cross pairs count, giving $2(B/a)^2$. At $i,j$ allow one each or use the following refinement. Pairs internal to one side give at most $(B/a)^2$ per side, and each member from one side can be paired with members using both $i,j$, of which there are at most $u_{iy}s$ (equally $u_{jy}s$). One weight absorbs that factor $u$, giving at most $2B/(ta)$ for the two orders at each point.
-* Otherwise suppose all members avoiding $i$ use $j,l$ for a fixed $l$. If some member misses $j,l$ there are at most $p\lambda s$ members avoiding $i$, by meeting it. Allow one at $i$. Any pair counted elsewhere uses one member avoiding $i$ and one containing $i$, since two avoiding $i$ share $j,l$. For each of at most $p$ record points $w$ on the former member, at most $u_{wy}s$ partners contain $i,w$. This gives the third bound. For comparison, in the corresponding case in C, once $j,l$ have been considered separately, each member avoiding $i$ has at most $p-2\le b$ other possible record points, since the record point must lie in that member.
+* Otherwise suppose all members avoiding $i$ use $j,l$ for a fixed $l$. If some member misses $j,l$ there are at most $p\lambda s$ members avoiding $i$, by meeting it. Allow one at $i$. Any pair counted elsewhere uses one member avoiding $i$ and one containing $i$, since two avoiding $i$ share $j,l$. For each of at most $p$ record points $w$ on the former member, at most $u_{wy}s$ partners contain $i,w$. This gives the third bound. For comparison, in the corresponding case in text C ([EXTENSION.md](EXTENSION.md), Section 2.6), once $j,l$ have been considered separately, each member avoiding $i$ has at most $p-2\le b$ other possible record points, since the record point must lie in that member.
 * In the remaining case every member uses at least two of $i,j,l$. Only these three points can contribute. At $i$ one member must use $j$ and the other $l$. For each of these two lists either column degree bound applies, giving at most $2/t^2$ including order. This proves the second bound.
 
 For the sharp rank-four test (**weak4**) use $\lambda=1/s$, $t=2.45$. The third entry in $Y$ may be replaced by
@@ -214,14 +214,14 @@ with the new loss. Here $A=tu_C=4.9$ is constant. In the first loss **coarse4** 
 
 ## 3. Extension counts and degrees for k at least 5
 
-Use strong induction on $n$, starting at the first size that C does not cover (Section 6), at exactly $M$ edges. Put $d_i/S=p/v+e_i$ for full point degrees. Deletion leaves at most $\binom{v-1}p+\lfloor(v-1)/k\rfloor$ members. Thus $d_i\ge\binom{v-1}b=pS/v$ and $\sum e_i=1-p/v+kr/S\le1$ since $\binom{v-1}b\ge v$ here. Let $x$ have largest degree and $z=d_x/S$. For a $p$-set $T$ put $N=n-p$, $w$ its number of extensions, $\xi=w/N$. Among edges avoiding $T$ each trace has at most one extension from this list, by switching with $T$. Hence the weighted count of C ([EXTENSION.md](EXTENSION.md), Lemma 17) gives
+Use strong induction on $n$, starting at the first size that C does not cover (Section 6), at exactly $M$ edges. Put $d_i/S=p/v+e_i$ for full point degrees. Deletion leaves at most $\binom{v-1}p+\lfloor(v-1)/k\rfloor$ members. Thus $d_i\ge\binom{v-1}b=pS/v$ and $\sum e_i=1-p/v+kr/S\le1$ since $\binom{v-1}b\ge v$ here. Let $x$ have largest degree and $z=d_x/S$. For a $p$-set $T$ put $N=n-p$, $w$ its number of extensions, $\xi=w/N$. Among edges avoiding $T$ each trace has at most one extension from this list, by switching with $T$. Hence the intermediate inequality in the proof of Lemma 17 of [EXTENSION.md](EXTENSION.md), before the binomial coefficients are bounded by powers, gives
 
 $$
  \sum_{i\in T}e_i\ge f(\xi)=1-\frac{p^2}{v}
  -\frac1S\left(\frac{\binom{N+1}k-\binom{N-w}k}{w+1}+\binom{N-w}p\right).
 $$
 
-Here we used at most $\binom{N-w}p+r$ edges on the remaining points. The function $f$ is increasing concave with linear interpolation. Indeed the fraction in parentheses averages $\binom{N-i}p$ over $0\le i\le w$. Take $i$ distributed as $\mathrm{Bin}(w,t)$ mixed over uniform $t$, which gives this uniform law by integration by parts. For fixed $t$ the second difference of the expectation in $w$ is $t^2$ times the expectation of a nonnegative second difference.
+That proof does not use the assumption $k\ge10^4$ of the section in which it stands. Here we used at most $\binom{N-w}p+r$ edges on the remaining points. The function $f$ is increasing concave with linear interpolation. Indeed the fraction in parentheses averages $\binom{N-i}p$ over $0\le i\le w$. Take $i$ distributed as $\mathrm{Bin}(w,t)$ mixed over uniform $t$, which gives this uniform law by integration by parts. For fixed $t$ the second difference of the expectation in $w$ is $t^2$ times the expectation of a nonnegative second difference.
 
 Alternatively use **ff**, the concave lower bound
 
@@ -232,7 +232,7 @@ $$
 
 For the average bound the binomial ratio by $(1-i/N)^p$ and compare with the integral for $i=wt$, $0\le t\le1$, using $\lfloor(w+1)t\rfloor\ge wt-(1-t)$. The error term $p/(2N)$ follows by integrating the Lipschitz error $p(1-t)/N$. We need this bound only at actual $w/N$ and can use the continuous concave formula **ff** between these inputs.
 
-**Persistence of positive tests.** Every use of **ff** to certify larger sizes has $v\ge2p^2$ (for $p=4,5,6,7,8$ the smallest such $v$ is respectively $249,128,289,641,1403$). As $b=p-1$,
+**Persistence of positive tests.** Every use of **ff** to certify larger sizes has $v\ge2p^2$ (for $p=4,5,6,7,8$ the smallest $v$ at which **ff** is used to certify larger sizes is respectively $249,128,289,641,1403$). As $b=p-1$,
 
 $$
  p(v-p+1)^2-bv^2=v(v-2pb)+pb^2>0.
@@ -276,7 +276,7 @@ For **match** throughout a row, and **sharp** on the infinite rank-five row, let
 
 ### 3.2 Middle degrees
 
-**Middle degrees.** In **deg** exclude $e_x$ between $e$ and a target upper endpoint. On a subinterval with right endpoint $r_0$ put $j=(p-1)(1-y)/(v(T_1-r_0))$ for $y=e_x$. By (2) the full density $z$ at $x$ is at most $A(y)+(1-A(y))j$. Test $j\lt y$ and $f((y-j)/(1-j))>y$, a contradiction since $z\ge y$. The argument of $f$ is increasing concave in $y$ (write it as $1-(1-y)/(1-j)$), so endpoints suffice. More explicitly, $1-j$ is positive throughout by the endpoint checks, and $(1-y)/(1-j)$ is convex by differentiation. Composing with increasing concave **ff** and subtracting $y$ preserves concavity. For larger $n$ keep the whole upper bound for $j$ from the row start, since $v$ grows and $T_1$ can only improve. Both endpoint tests persist by positivity at the fixed arguments. This proves the infinite-row use of **deg**.
+In **deg** exclude $e_x$ between $e$ and a target upper endpoint. On a subinterval with right endpoint $r_0$ put $j=(p-1)(1-y)/(v(T_1-r_0))$ for $y=e_x$. By (2) the full density $z$ at $x$ is at most $A(y)+(1-A(y))j$. Test $j\lt y$ and $f((y-j)/(1-j))>y$, a contradiction since $z\ge y$. The argument of $f$ is increasing concave in $y$ (write it as $1-(1-y)/(1-j)$), so endpoints suffice. More explicitly, $1-j$ is positive throughout by the endpoint checks, and $(1-y)/(1-j)$ is convex by differentiation. Composing with increasing concave **ff** and subtracting $y$ preserves concavity. For larger $n$ keep the whole upper bound for $j$ from the row start, since $v$ grows and $T_1$ can only improve. Both endpoint tests persist by positivity at the fixed arguments. This proves the infinite-row use of **deg**.
 
 For early sizes **cross** uses the strengthened inequality (D) of [B](referees/reviewed_text.md), in its section on locating a centre, with weaker baseline $L=\binom{v-1}{k-2}$, $T=kM-nL$. Test $z\in[l,r_0]$. If $n(r_0 S-L)\lt T$ this is impossible by the mean. Otherwise, putting $q_0=M-r_0 S,\rho=p/(v-k)$, B gives
 
@@ -371,7 +371,7 @@ Averaging this strict inequality would give $z\lt  l+L(\mathbb E L_B-E)\le l$, i
 
 ### 4.2 How (5) is tested at k = 4
 
-Here we need no induction. For $z\in[l,r_0]$ use $L_B=\max(0,3(1-r_0)-h)$, bounded by $4H_B/S$ by (5). Thus $E=(32/v)(1-l+v/(4S))$ works by counting hits on a uniform pair $B$. Indeed $\mathbb E H_B\le8q/v$ by the union bound and $r\le v/4$. **high4** tests (6) with these same strict signs. In particular $w/N\ge l$ and $L_B-E\le0$ means immediate failure of that interval test. In the decreasing scan, if $w/N\lt l-M_0 E$ at the current upper slope bound, the remaining left sides are at most this $w/N$, whereas $l+L(L_B-E)\ge l-M_0 E$ for every $0\lt L\lt M_0$. So they impose no further restriction. The tail uses the same argument with $X$ and freezes $h,E$ at upper bounds as above.
+Here we need no induction. For $z\in[l,r_0]$ use $L_B=\max(0,3(1-r_0)-h)$, bounded by $4H_B/S$ by (5). Thus $E=(32/v)(1-l+v/(4S))$ works by counting hits on a uniform pair $B$. Indeed $\mathbb E H_B\le8q/v$ by the union bound and $r\le v/4$. **high4** tests (6) with these same strict signs. In particular $w/N\ge l$ and $L_B-E\le0$ means immediate failure of that interval test. In the decreasing scan let $M_0$ be the current upper bound for $L$, at most the trial cap 10. If $w/N\lt l-M_0 E$, the remaining left sides are at most this $w/N$, whereas $l+L(L_B-E)\ge l-M_0 E$ for every $0\lt L\lt M_0$. So they impose no further restriction. The tail uses the same argument with $X$ and freezes $h,E$ at upper bounds as above.
 
 For small degrees we instead use (5) to bound the maximum point degree in each column directly. Every triple $iB$ with column $B$ has normalized degree $u_0 w/N$, $u_0=N/s$, using point $i$ as centre. If all degrees are at most $r_0 S$, choose any $L>0$ and put
 
@@ -512,7 +512,7 @@ This proves $m\le1$. In each range use the assembly argument of B, which is Lemm
 
 ## 6. Assembly and parameters of Part I
 
-For $k\ge10$ the theorem is Theorem 2 of [EXTENSION.md](EXTENSION.md). For $5\le k\le9$ start at the first size that C does not cover, which is $n=56,129,290,642,1404$ for $k=5,\dots,9$, and proceed in increasing order. At size $M$ the low-degree test is a strict contradiction. The middle test excludes the interval from that test up to the near-star threshold. The local argument and Lemma 3 of PROOF.md finish each step. Here are the exact choices. In the low-degree tests $t=2.45$ throughout.
+For $k\ge10$ the theorem is Theorem 2 of [EXTENSION.md](EXTENSION.md). For $5\le k\le9$ start at the first size that C does not cover, which is $n=56,129,290,642,1404$ for $k=5,\dots,9$, and proceed in increasing order. At size $M$ the low-degree test is a strict contradiction. The middle test excludes the interval from that test up to the near-star threshold. The local argument and Lemmas 3 and 4 of PROOF.md finish each step. Here are the exact choices. In the low-degree tests $t=2.45$ throughout.
 
 **Ranks 6 through 9.** The columns specify the low-degree limit $e$, near-star threshold $z_0$, marking parameters $(t,j)$, and moment parameters $(a,D)$. Use **match** with the uniform version exactly in the rows marked U. The finite rows use **cross** over $[e+p/v,z_0]$ at every size. For the infinite rows use **deg** over $[e,z_0]$ for the maximum excess, which suffices since $e_x\le z$. Other bounds use the left endpoint of each row as explained above.
 
@@ -541,7 +541,7 @@ The low-degree tests with the diagonal kept use $K$ exactly in finite rows and i
 
 ## 7. Part II: rank four for n from 24 to 125
 
-Use the notation of Part I at size $M$. In this part $v=n-1$, $S=\binom v3$, $r=\lfloor v/4\rfloor$, $N=n-3=v-2$, $s=v/2$, $\lambda=1/s$ and $\mu=M/S$. We exclude the case in which **every** star is missing at least two traces. Thus the local degree bounds below can be applied with any centre. Ultimately we take $x$ of maximum degree and write $z=d_x/S$. For $24\le n\le44$ we induct upwards from B. The formula is used at $n-1$ (the baseline $L$ of the spectral step in Section 7.6, and $e_i\ge0$), at $n-2$ (the bound $g_0$ in (13)) and at sizes at most $n-3$ (in $R(i)$ of Section 7.7). All these sizes are at least 8 and below $n$, so they are settled by B for sizes up to 23 and by earlier steps of the same upward loop from 24 on, and nothing is circular. The tests for $45\le n\le125$ are independent of this induction: they use the formula only for sizes up to 23, through **coarse4**. The parameters $u_C=2$, $\lambda=2/v$, $a=3.6$, $t=2.45$, $J=0.9$, $D=2$ of Section 2.4 belong to **coarse4** and enter Part II only through the bound $F_u$. The tests of Part II use their own parameters, stated where they occur. Throughout Part II the constants in the diagonal estimate are
+Use the notation of Part I at size $M$. In this part $v=n-1$, $S=\binom v3$, $r=\lfloor v/4\rfloor$, $N=n-3=v-2$, $s=v/2$, $\lambda=1/s$ and $\mu=M/S$. We exclude the case in which **every** star is missing at least two traces. Thus the local degree bounds below can be applied with any centre. Ultimately we take $x$ of maximum degree and write $z=d_x/S$. For $24\le n\le44$ we induct upwards from B. The formula is used at $n-1$ (the baseline $L$ of the spectral step in Section 7.6, and $e_i\ge0$), at $n-2$ (the bound $g_0$ in (13)) and at sizes at most $n-3$ (in $R(i)$ of Section 7.7). All these sizes are at least 8 and below $n$, so they are settled by the complementary-pair bound at 8, by B for sizes 9 to 23 and by earlier steps of the same upward loop from 24 on, and nothing is circular. The tests for $45\le n\le125$ are independent of this induction: they use the formula only for sizes up to 23, through **coarse4**. The parameters $u_C=2$, $\lambda=2/v$, $a=3.6$, $t=2.45$, $J=0.9$, $D=2$ of Section 2.4 belong to **coarse4** and enter Part II only through the bound $F_u$. The tests of Part II use their own parameters, stated where they occur. Throughout Part II the constants in the diagonal estimate are
 
 $$
  I=\frac{4(n-2)(n-3)}{n(n-1)},\qquad K=\frac{(n-2)(n-3)}{(n-1)^2}.
@@ -619,7 +619,7 @@ $$
  2\left(J_v(4q)+(n-9)\left\lceil J_v(3q+r)/2\right\rceil\right)\le 2qm+m(m-1).
 $$
 
-For clarity, count ordered pairs of distinct outside edges in seven-point unions off $x$. An intersection of one contributes one, an intersection of two contributes $v-6=2+(n-9)$. Sum intersections by point degrees, and count the pairs meeting twice from at least $4q-m=3q+r$ good incidences. Two good incidences at the same point must share one further point, and a meeting pair is counted at most twice. In each union at most one complement is present. Pairs using it cost at most twice the missing complements. Two distinct ordered missing complements determine at most one pair, since their differences can have at most one common completion in $H$. Two such complements do not share two points, because the two outside edges would then share three points, so their differences are singletons or pairs. Two such completions would intersect by switching and, being singletons or pairs, would give either equality or a triple intersection. This proves the bound without induction. The code tests its strict reverse for all integer $v-6\le m\le S/4$.
+For clarity, count ordered pairs of distinct outside edges in seven-point unions off $x$. An intersection of one contributes one, an intersection of two contributes $v-6=2+(n-9)$. Sum intersections by point degrees, and count the pairs meeting twice from at least $4q-m=3q+r$ good incidences. Two good incidences at the same point must share one further point, and a meeting pair is counted at most twice. In each union at most one complement is present. Pairs using it cost at most twice the missing complements. Two distinct ordered missing complements determine at most one pair, since their differences can have at most one common completion in $H$. Two such complements share at most one point, since otherwise the two outside edges would share three points. So their differences are triples or pairs, and a common completion of the differences is a singleton or a pair. Two such completions would intersect by switching and, being singletons or pairs, would give either equality or a triple intersection. This proves the bound without induction. The code tests its strict reverse for all integer $v-6\le m\le S/4$.
 
 We are left with $d\ge2$. For any point $x$ make a graph on the other $v$ points in which two vertices are adjacent if they extend a common outside triple. A set $W$ independent in this graph gives uniqueness of extensions from $W$ in $H$.
 
@@ -879,7 +879,9 @@ as inputs.
   integer degrees that survive the spectral and local tests, the number of certificate rows, and the
   smallest endpoint surplus $\mathcal T-\overline L$ times a million, rounded down. The last three
   lines give the first and last $n$ of a block, the largest $z_{\ast}$ rounded up, and the smallest
-  margins of **low** and **centered** rounded down, all three times a million.
+  margins of **low** and **centered** rounded down, all three times a million. The low margin is the
+  right side minus the left side of the strict inequality in **low**. The centred margin is
+  $\mathcal T-\overline L$.
 
       24 97 1 67718
       25 166 1 77107
@@ -962,7 +964,7 @@ valid, but a later correction that weakens an estimate slightly would reopen som
 for $k=5,6,7$ at finite sizes uses the strengthened spectral inequality (D) of B at larger $n$ than
 B itself did. It is a pointwise inequality valid for every $v\ge2k-1$, and both referees of B
 re-derived it. Rank four from $n=24$ on uses **coarse4** of Section 2.4, which uses the formula only
-for sizes up to 23. In Part II both the local cap $z_{\ast}$ and the spectral step carry weight: for
+for sizes up to 23 (the induction of Part II for $24\le n\le44$ is separate, see Section 7). In Part II both the local cap $z_{\ast}$ and the spectral step carry weight: for
 $n\ge36$ the spectral step excludes nothing below $z_{\ast}S$, so the cap carries the whole upper end
 there, while for $n\le34$ the spectral step does. The spectral bound of Section 7.6 drops one
 nonnegative remainder correction. That only weakens it, and keeping the term would remove 201 more
