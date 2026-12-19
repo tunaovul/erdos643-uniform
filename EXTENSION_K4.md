@@ -265,7 +265,7 @@ $$
  e'=\frac{2u_0(1-A(e))}{n(T_1-e)} .
 $$
 
-The additional term in the column is at most $u_0(1-A(e))(e_y+e_{z'})/(T_1-e)$. **match** for $6$–$9$ drops $1-A(e)$ in the numerators in this version and takes $u_{\rm top}=b,\lambda=b(b-1)/v$. **sharp** uses the displayed values with the uniform caps, or for the tail just $u_{\rm top}=b,\lambda=b(b-1)/v$. For each column one can use the stated upper bound truncated at $u_{\rm top}$, so the column mean is at most $u+e'$ even if the baseline itself was truncated.
+The additional term in the column is at most $u_0(1-A(e))(e_y+e_{z'})/(T_1-e)$. **match** for $`6`$–$`9`$ drops $1-A(e)$ in the numerators in this version and takes $u_{\rm top}=b,\lambda=b(b-1)/v$. **sharp** uses the displayed values with the uniform caps, or for the tail just $u_{\rm top}=b,\lambda=b(b-1)/v$. For each column one can use the stated upper bound truncated at $u_{\rm top}$, so the column mean is at most $u+e'$ even if the baseline itself was truncated.
 
 ### 3.1 Why one evaluation per row works
 
@@ -277,7 +277,7 @@ For **match** throughout a row, and **sharp** on the infinite rank-five row, let
 
 ### 3.2 Middle degrees
 
-In **deg** exclude $e_x$ between $e$ and a target upper endpoint. On a subinterval with right endpoint $r_0$ put $j=(p-1)(1-y)/(v(T_1-r_0))$ for $y=e_x$. By (2) the full density $z$ at $x$ is at most $A(y)+(1-A(y))j$. Test $j\lt y$ and $f((y-j)/(1-j))>y$, a contradiction since $z\ge y$. The argument of $f$ is increasing concave in $y$ (write it as $1-(1-y)/(1-j)$), so endpoints suffice. More explicitly, $1-j$ is positive throughout by the endpoint checks, and $(1-y)/(1-j)$ is convex by differentiation. Composing with increasing concave **ff** and subtracting $y$ preserves concavity. For larger $n$ keep the whole upper bound for $j$ from the row start, since $v$ grows and $T_1$ can only improve. Both endpoint tests persist by positivity at the fixed arguments. This proves the infinite-row use of **deg**.
+In **deg** exclude $`e_x`$ between $`e`$ and a target upper endpoint. On a subinterval with right endpoint $`r_0`$ put $`j=(p-1)(1-y)/(v(T_1-r_0))`$ for $`y=e_x`$. By (2) the full density $`z`$ at $`x`$ is at most $`A(y)+(1-A(y))j`$. Test $`j\lt y`$ and $`f((y-j)/(1-j))>y`$, a contradiction since $`z\ge y`$. The argument of $`f`$ is increasing concave in $`y`$ (write it as $`1-(1-y)/(1-j)`$), so endpoints suffice. More explicitly, $`1-j`$ is positive throughout by the endpoint checks, and $`(1-y)/(1-j)`$ is convex by differentiation. Composing with increasing concave **ff** and subtracting $`y`$ preserves concavity. For larger $`n`$ keep the whole upper bound for $`j`$ from the row start, since $`v`$ grows and $`T_1`$ can only improve. Both endpoint tests persist by positivity at the fixed arguments. This proves the infinite-row use of **deg**.
 
 For early sizes **cross** uses the strengthened inequality (D) of [B](referees/reviewed_text.md), in its section on locating a centre, with weaker baseline $L=\binom{v-1}{k-2}$, $T=kM-nL$. Test $z\in[l,r_0]$. If $n(r_0 S-L)\lt T$ this is impossible by the mean. Otherwise, putting $q_0=M-r_0 S,\rho=p/(v-k)$, B gives
 
@@ -819,7 +819,7 @@ $$
  \qquad \mathbb E Z'\le -6l^2/v.
 $$
 
-Indeed at points $i\ne x$ the full degree excesses $e_i=d_i/S-3/v$ lie in $[0,r_0-3/v]$ by induction, and sum to $4\mu-z-3$. With $B=\lbrace i,j\rbrace $ and $u=r_0-3/v$, we have $`X\le(e_i+e_j-u)_+\le e_i e_j/u`$. The mean of products over distinct pairs is at most the squared mean by Cauchy. For the second inequality let $a_i$ be the degree in present traces. Then $P+w=a_i+a_j$, $\sum_{B\ni i}w=2a_i$ and $\sum a_i=3zS$. Hence $-\mathbb E Z'=2\sum a_i^2/(NS\binom v2)\ge6z^2/v$.
+Indeed at points $i\ne x$ the full degree excesses $e_i=d_i/S-3/v$ lie in $[0,r_0-3/v]$ by induction, and sum to $4\mu-z-3$. With $`B=\lbrace i,j\rbrace`$ and $u=r_0-3/v$, we have $`X\le(e_i+e_j-u)_+\le e_i e_j/u`$. The mean of products over distinct pairs is at most the squared mean by Cauchy. For the second inequality let $a_i$ be the degree in present traces. Then $P+w=a_i+a_j$, $\sum_{B\ni i}w=2a_i$ and $\sum a_i=3zS$. Hence $-\mathbb E Z'=2\sum a_i^2/(NS\binom v2)\ge6z^2/v$.
 
 **Checking the certificate.** Each line in [scripts/k4/cert643e.txt](scripts/k4/cert643e.txt) gives $n,lS,r_0 S$, three integers $a',c',J'$, then six integers representing coefficients $A_0,\ldots,A_5$ in units of $10^{-7}$. Use $a=\max(a'/100,32/v)$, $c=c'/100$, $J=J'/100$. The checks are
 
