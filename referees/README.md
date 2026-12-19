@@ -1,6 +1,6 @@
 # The referee reports, and the texts they read
 
-These eight reports were written by AI models, Claude sessions, on 18 December 2026. Each was written
+These reports were written by AI models, Claude sessions, on 18 and 19 December 2026. Each was written
 in a session that had not written the argument under review, and each re-derived the argument, or the
 part of it under review, from the beginning. They do not replace a reading by a human expert.
 

@@ -29,9 +29,10 @@ them, none of which had written any part of the argument.
 
 All the repairs and missing sentences asked for in the four reports are worked in here, and the
 list of them is in [referees/README.md](referees/README.md). Part I of E was written to answer
-review D. Review E located each answer but did not read it for correctness, so the repaired
-passages of Part I have been read by no referee in their present form. **This file is a rewrite by
-a Claude session and has not been reviewed again.** No human expert has checked it, and none of it
+review D. **This file is a rewrite by a Claude session.** A fresh read by another Claude session
+([review_K4.md](referees/review_K4.md)) compared it with the reviewed text, re-derived every repaired
+passage, found the mathematics unchanged and listed two wording fixes and seven cosmetic items, all
+applied in this version. No human expert has checked it, and none of it
 is formalized. The finite parts are certified by the programs in [scripts/k4/](scripts/k4/), in
 exact rational arithmetic, see [Section 8](#8-the-programs).
 
