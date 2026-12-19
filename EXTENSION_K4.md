@@ -203,7 +203,7 @@ $$
  \right\rbrace ,\qquad B=\frac{A^2}{A-J/2}.
 $$
 
-For $\sqrt{D_C}\ge A$ solve $c^2d^2-Hd\le D_C$ for $cd$, then use that $\sqrt{H^2+4c^2 y^2}/(2c)-y$ decreases for $y\ge a$. Otherwise the contribution is $D_C/B$. Maximize $cd-(c^2d^2-Hd)_+/B$ over $d\ge0$ to get the second loss. This bound is increasing convex in $u_C$ for $u+h>0$. Indeed $B$ is increasing convex in $A\ge J$. The second loss is convex in $(B,H)$ by convexity of a positive-part square divided by a positive variable (Cauchy), nondecreasing in both by differentiation. The first loss is linear plus a norm plus a constant. Thus the test with the diagonal kept is $cI$ minus the chord estimate for the loss strictly greater than $K/J+JY$. Use the chord on $[u,u_{\rm top}]$ with any upper bound $u_{\rm top}$ for $u_C$, clipping the mean at this bound. Round losses up at both endpoints.
+For $\sqrt{D_C}\ge A$ solve $c^2d^2-Hd\le D_C$ for $cd$, then use that $\sqrt{H^2+4c^2 y^2}/(2c)-y$ decreases for $y\ge a$. Otherwise the contribution is $D_C/B$. Maximize $`cd-(c^2d^2-Hd)_+/B`$ over $d\ge0$ to get the second loss. This bound is increasing convex in $u_C$ for $u+h>0$. Indeed $B$ is increasing convex in $A\ge J$. The second loss is convex in $(B,H)$ by convexity of a positive-part square divided by a positive variable (Cauchy), nondecreasing in both by differentiation. The first loss is linear plus a norm plus a constant. Thus the test with the diagonal kept is $cI$ minus the chord estimate for the loss strictly greater than $K/J+JY$. Use the chord on $[u,u_{\rm top}]$ with any upper bound $u_{\rm top}$ for $u_C$, clipping the mean at this bound. Round losses up at both endpoints.
 
 For arbitrary admissible 4-graphs on $n\ge24$ points take $u_C=2,\lambda=2/v$, $a=3.6,t=2.45,J=0.9,D=2,K\le1$. This gives
 
@@ -271,8 +271,8 @@ The additional term in the column is at most $u_0(1-A(e))(e_y+e_{z'})/(T_1-e)$. 
 
 For **match** throughout a row, and **sharp** on the infinite rank-five row, let the subscript $\ast$ indicate the first size. Use the constants calculated there throughout the row.
 
-1. For $d=e$ or $pe$ as used, **cap** either returns 1 (always safe), or a grid value $A_{\ast}$ with $\mathrm{ff}_{\ast}(A_{\ast})\ge d>0$. By persistence this is still an upper bound on the inverse at every larger size. Likewise $T_{1,\ast}=\mathrm{ff}_{\ast}(1)$ remains a lower bound whenever used, with $T_{1,\ast}>e$. Thus (2) holds with the whole chord fixed. This argument makes no monotonicity assumption about the exact interpolated inverse in **exactcap**, used only at individual sizes.
-2. Use $u_0\le b$ and $\lambda_0\le b(b-1)/v_{\ast}$ at each size. In uniform rows multiply both by the frozen inverse at $pe$ to bound the two degrees and take $e'=0$. In other rows the baseline in the column estimate is bounded by the frozen expression since $(p-3)/(n-3)$ decreases. The coefficient of the two excesses can be kept fixed, and their mean is at most $2/n\le2/n_{\ast}$. Taking the minimum with the same frozen cap proves that $u_{\ast},e'_{\ast},u_{{\rm top},\ast},\lambda_{\ast}$ work together. We choose column **bounds** above the frozen baseline even if actual degrees are smaller.
+1. For $d=e$ or $pe$ as used, **cap** either returns 1 (always safe), or a grid value $`A_{\ast}`$ with $`\mathrm{ff}_{\ast}(A_{\ast})\ge d>0`$. By persistence this is still an upper bound on the inverse at every larger size. Likewise $`T_{1,\ast}=\mathrm{ff}_{\ast}(1)`$ remains a lower bound whenever used, with $T_{1,\ast}>e$. Thus (2) holds with the whole chord fixed. This argument makes no monotonicity assumption about the exact interpolated inverse in **exactcap**, used only at individual sizes.
+2. Use $u_0\le b$ and $`\lambda_0\le b(b-1)/v_{\ast}`$ at each size. In uniform rows multiply both by the frozen inverse at $pe$ to bound the two degrees and take $e'=0$. In other rows the baseline in the column estimate is bounded by the frozen expression since $(p-3)/(n-3)$ decreases. The coefficient of the two excesses can be kept fixed, and their mean is at most $`2/n\le2/n_{\ast}`$. Taking the minimum with the same frozen cap proves that $`u_{\ast},e'_{\ast},u_{{\rm top},\ast},\lambda_{\ast}`$ work together. We choose column **bounds** above the frozen baseline even if actual degrees are smaller.
 3. Now keep $D,a,t$ and any $J$ fixed. The same $V,h,c$, chord of the loss and checks on derivatives apply verbatim. All entries of $Y$ are bounded by their starting values, including the decreasing four-set term. On the left $I$ increases. The right side for **match** decreases since $n^2/P=2n/(n-1)$ decreases. In the diagonal test use $K\le1$ throughout the tail, so the right side can stay fixed. This proves persistence without differentiating an optimized loss or comparing rounded outputs.
 
 ### 3.2 Middle degrees
@@ -316,7 +316,7 @@ Here charge only extensions off the fixed triple. Of the incidences at $W$, at m
 
 For fixed disjoint remainders $R_1,R_2$ the common completing pairs in $H_0$ form a star or triangle. At most **two** oriented pairs $(a,j)$ can occur among the groups. In a star at most one leaf belongs to $W$ by uniqueness, and if the centre belongs to $W$ its group has only one chosen $j$. In a triangle at most one vertex is in $W$ by uniqueness. For example two leaves in $W$ would extend the same trace consisting of $R_1$ and the centre. In a triangle two vertices in $W$ would both extend $R_1$ together with the third vertex.
 
-Put $R'=\binom Nb$. The sum of the $e$ is at most $2Q$ with $Q=R'\binom{N-b}b$. Here is a refinement if $z\ge l_0$. At least $H_{\ast}=(\binom Np-(1-l_0)S)_+$ present star traces are entirely on these $N$ points. For each $b$-set $R_i$ take its list of extensions to such traces. For any counted disjoint remainders their two lists have at most two common elements. Indeed any common element $y$ gives the common completing pair $xy$ in the original family, which must meet the outside completing pair. Over all ordered pairs of $b$-sets, even overlapping or identical ones, the sum of list intersection sizes is at least $p^2 H_{\ast}^2/N$ by Cauchy on the counts for each element. Writing $Q_c$ for the number of **distinct** counted ordered row pairs, we have $Q_c\le Q\le (R')^2$. Their contribution to the list sum is at most $2Q_c\le 2Q\le 2(R')^2$, independently of the two possible orientations used in bounding $\sum e$. The remaining $(R')^2-Q_c$ pairs contribute at most $N$ each. Thus we may decrease $Q$ to at most
+Put $R'=\binom Nb$. The sum of the $e$ is at most $2Q$ with $Q=R'\binom{N-b}b$. Here is a refinement if $z\ge l_0$. At least $`H_{\ast}=(\binom Np-(1-l_0)S)_+`$ present star traces are entirely on these $N$ points. For each $b$-set $R_i$ take its list of extensions to such traces. For any counted disjoint remainders their two lists have at most two common elements. Indeed any common element $y$ gives the common completing pair $xy$ in the original family, which must meet the outside completing pair. Over all ordered pairs of $b$-sets, even overlapping or identical ones, the sum of list intersection sizes is at least $`p^2 H_{\ast}^2/N`$ by Cauchy on the counts for each element. Writing $Q_c$ for the number of **distinct** counted ordered row pairs, we have $Q_c\le Q\le (R')^2$. Their contribution to the list sum is at most $2Q_c\le 2Q\le 2(R')^2$, independently of the two possible orientations used in bounding $\sum e$. The remaining $(R')^2-Q_c$ pairs contribute at most $N$ each. Thus we may decrease $Q$ to at most
 
 $$
  (R')^2-\frac{p^2 H_{\ast}^2/N-2(R')^2}{N}.
@@ -396,7 +396,7 @@ $$
 
 Take $e'=32u_0 L(1-l+v/(4S))/n$ by summing outside degrees, **plus the allowance for columns containing $x$** as specified below.
 
-The allowance is $(2/n)(u_0-u)$, charging the full cap on those columns. Indeed averaging the sum of two outside degrees over all pairs gives $8q/n$ before dividing by $S$, so discarding the pairs containing $x$ from that sum is safe. In either test truncate the column bounds at $u_0$. **weak4** checks $0\lt u\lt u_0$ and $u+h>0$ for the moment loss, where this last $h$ is the first-moment parameter. In the tail keep the grid, $u_0=2$, $u$, $e'$ and $\lambda=2/v_{\ast}$ from its first size. Since $(1+v/(4S))/n$ decreases, the mean bound persists. This gives the same fixed loss and $Y$ argument as for **sharp**.
+The allowance is $(2/n)(u_0-u)$, charging the full cap on those columns. Indeed averaging the sum of two outside degrees over all pairs gives $8q/n$ before dividing by $S$, so discarding the pairs containing $x$ from that sum is safe. In either test truncate the column bounds at $u_0$. **weak4** checks $0\lt u\lt u_0$ and $u+h>0$ for the moment loss, where this last $h$ is the first-moment parameter. In the tail keep the grid, $u_0=2$, $u$, $e'$ and $`\lambda=2/v_{\ast}`$ from its first size. Since $(1+v/(4S))/n$ decreases, the mean bound persists. This gives the same fixed loss and $Y$ argument as for **sharp**.
 
 ## 5. Finishing near a star
 
@@ -662,11 +662,11 @@ In this inequality $G$ may be any upper bound on the good count. An edge with $i
 
 In **local** test (11) with $m=m_0$, trying $j=0,1/3$ and dropping $4r$ from the left. Also test $j=0$ retaining $4r$ if the constant term on the right, namely (3) on $v$ points, is at least $4r$. A strict contradiction excludes the case at every larger value of $m$. Indeed $G/m$ is nonincreasing, and so is the remaining constant divided by $m$ since that constant is nonnegative. For $d=2$ use also the test with $\nu=3$ and $W$ all points.
 
-For each $2\le d\le v-3$ keep the least $m_0$ among the surviving $a$, starting with $S$ and skipping any case with $m_0$ already at least the current minimum. Write $z_d$ for one minus this final minimum divided by $S$. At any centre with maximum outside triple degree $d$, necessarily $z\le z_d$. The global near-star threshold is $z_{\ast}=\max_d z_d$. In particular for $z\in[l,r_0]$ we may use $d_{\ast}=\max\lbrace d:z_d\ge l\rbrace $ as an upper bound, with an empty set meaning the interval is impossible.
+For each $2\le d\le v-3$ keep the least $m_0$ among the surviving $a$, starting with $S$ and skipping any case with $m_0$ already at least the current minimum. Write $z_d$ for one minus this final minimum divided by $S$. At any centre with maximum outside triple degree $d$, necessarily $z\le z_d$. The global near-star threshold is $`z_{\ast}=\max_d z_d`$. In particular for $z\in[l,r_0]$ we may use $`d_{\ast}=\max\lbrace d:z_d\ge l\rbrace `$ as an upper bound, with an empty set meaning the interval is impossible.
 
 ### 7.4 The column loss used in both finite tests
 
-For a given interval $[l,r_0]$ use the cap $d_{\ast}$ proved in **local**. For a column pair off $x$ let $w$ be the number of present traces containing the pair, equivalently the column degree at $x$. This is the $w$ from (5). Write $P$ for the number of present traces hitting it, $Q'$ for outside edges hitting it and $T_0=S-\binom{v-2}3$. For a uniform pair off $x$ we have
+For a given interval $[l,r_0]$ use the cap $`d_{\ast}`$ proved in **local**. For a column pair off $x$ let $w$ be the number of present traces containing the pair, equivalently the column degree at $x$. This is the $w$ from (5). Write $P$ for the number of present traces hitting it, $Q'$ for outside edges hitting it and $T_0=S-\binom{v-2}3$. For a uniform pair off $x$ we have
 
 $$
  \mathbb E(w/N)=z,\quad
@@ -692,7 +692,7 @@ $$
  h=U-\lambda-\lambda U/(2U+\lambda)+s_1,\quad H=2U-\lambda+s_1.
 $$
 
-Use $g>0$ and any proposed slope $0\lt c\le1$. For $(G,b)=(g,h),(1,H)$ let $y_b$ be the positive root of $Gy^2-by=A^2$. Below $D_C=A^2$ necessarily $D'\le y_b$ and each quadratic supplies an upper bound on the loss by maximizing $cD'-(GD'^2-bD')/B$ up to $y_b$. Take the smaller of these maxima. Above the threshold the loss is at most $cD'-\max(A,\sqrt{P(D')_+})+J/2$. This is increasing until the first root, then convex on each active quadratic piece (the square root has nonpositive second derivative), and nonincreasing on the final piece with leading coefficient one. Indeed $(2D'-H)^2=4(D'^2-HD')+H^2$ and $2D'-H>0$ there, so the square root has derivative at least one. Thus check $c\min y_b-A+J/2$ and the value at the crossing $D'=(H-h)/(1-g)$ if $P(D')\ge A^2$ there. The larger bound across the two regimes works for all columns. Round the roots up, and the square root at the crossing down.
+Use $g>0$ and any proposed slope $0\lt c\le1$. For $(G,b)=(g,h),(1,H)$ let $y_b$ be the positive root of $Gy^2-by=A^2$. Below $D_C=A^2$ necessarily $D'\le y_b$ and each quadratic supplies an upper bound on the loss by maximizing $cD'-(GD'^2-bD')/B$ up to $y_b$. Take the smaller of these maxima. Above the threshold the loss is at most $`cD'-\max(A,\sqrt{P(D')_+})+J/2`$. This is increasing until the first root, then convex on each active quadratic piece (the square root has nonpositive second derivative), and nonincreasing on the final piece with leading coefficient one. Indeed $(2D'-H)^2=4(D'^2-HD')+H^2$ and $2D'-H>0$ there, so the square root has derivative at least one. Thus check $c\min y_b-A+J/2$ and the value at the crossing $D'=(H-h)/(1-g)$ if $P(D')\ge A^2$ there. The larger bound across the two regimes works for all columns. Round the roots up, and the square root at the crossing down.
 
 This defines **flex**$(U,\lambda,s_1,A,c,J)$, also allowing zero in the maximum. The second quadratic simply uses $\chi\le2U$ in the notation of (8). The downward-opening objective below the threshold is evaluated at its vertex clipped to $[0,y_b]$. The graph degree bound $U$ used to estimate disjoint pairs can be enlarged independently of the bound $u_C$ used in the weight.
 
@@ -726,7 +726,7 @@ $$
 
 Averaging gives $\mathbb E L_w\lt cI\mu-K/J-JY$ because $\beta>0$ and $\mathbb E b_w\le\bar b$. As $\mathbb E d_C=I\mu$, this contradicts the diagonal inequality.
 
-**The remaining interval.** The local test gives $z_{\ast}\le .63$. Use (12) with $a=1.6$, $c=.98$ and $J=.91$. For $45\le n\le63$ split $[.33,.63]$ at $.36,.42,.48,.54,.60$. For $64\le n\le125$ take the entire interval. Skip a piece only when the set defining $d_{\ast}$ is empty. In a column off $x$ take $U=d_{\ast}\lambda$, $u=w\lambda$, $s_1=4\lambda-2u$, $u_C=\max(u,U+\lambda)$, giving loss $L_w$. A line through $(0,L_0)$ gives
+**The remaining interval.** The local test gives $`z_{\ast}\le .63`$. Use (12) with $a=1.6$, $c=.98$ and $J=.91$. For $45\le n\le63$ split $[.33,.63]$ at $.36,.42,.48,.54,.60$. For $64\le n\le125$ take the entire interval. Skip a piece only when the set defining $`d_{\ast}`$ is empty. In a column off $x$ take $`U=d_{\ast}\lambda`$, $u=w\lambda$, $s_1=4\lambda-2u$, $u_C=\max(u,U+\lambda)$, giving loss $L_w$. A line through $(0,L_0)$ gives
 
 $$
  \gamma=\max_{w>0}\frac{L_w-L_0}{w/N},\qquad L_w\le L_0+\gamma w/N.
@@ -734,7 +734,7 @@ $$
 
 Thus $\overline L=L_0+\gamma z$ works. The routine **centered** requires this to be strictly below $\mathcal T(z)$ at both endpoints, which suffices by affinity. This test uses no induction above the accepted sizes in **coarse4**.
 
-**Example at the old boundary (computed).** At $n=125$, $S=310124$ and $z_{\ast}=184847/310124$. In **low** the smallest right side minus left side over $w=0,\ldots,122$ exceeds $.410335$. In **centered** the whole interval $[.33,.63]$ uses $d_{\ast}=29$, hence $U=29/62$. The smaller of the two endpoint gaps $\mathcal T(z)-L_0-\gamma z$ exceeds $.180738$. The low and centred margins refer to the new inequalities. The test of Part I still gives the negative surplus recorded in Section 8.
+**Example at the old boundary (computed).** At $n=125$, $S=310124$ and $`z_{\ast}=184847/310124`$. In **low** the smallest right side minus left side over $w=0,\ldots,122$ exceeds $.410335$. In **centered** the whole interval $[.33,.63]$ uses $`d_{\ast}=29`$, hence $U=29/62$. The smaller of the two endpoint gaps $\mathcal T(z)-L_0-\gamma z$ exceeds $.180738$. The low and centred margins refer to the new inequalities. The test of Part I still gives the negative surplus recorded in Section 8.
 
 ### 7.6 Sharpening the spectral estimate of B in an inductive step
 
@@ -771,7 +771,7 @@ Use $g$ rounded up consistently in the operator split. This is valid for each in
 
 ### 7.7 Affine certificates for n from 24 to 44
 
-Take each integer $d_x$ from $\lceil4M/n\rceil$ to $S-1$, omitting those with $z>z_{\ast}$ or a strict contradiction in the spectral test. We cover the survivors by closed degree intervals $[lS,r_0 S]$. Here $r_0>3/v$ and $l>3/v$. For a pair $B$ off $x$ use the counts $P,Q'$ above. Write $b=P+Q'$ and $w$ for the degree of $x$ in the column. Let $h$ be the maximum of the **full** column degrees at points other than $x$. Then $0\le h\le d_{\ast}+1$, since deleting $x$ costs at most one neighbor at each point.
+Take each integer $d_x$ from $\lceil4M/n\rceil$ to $S-1$, omitting those with $`z>z_{\ast}`$ or a strict contradiction in the spectral test. We cover the survivors by closed degree intervals $[lS,r_0 S]$. Here $r_0>3/v$ and $l>3/v$. For a pair $B$ off $x$ use the counts $P,Q'$ above. Write $b=P+Q'$ and $w$ for the degree of $x$ in the column. Let $h$ be the maximum of the **full** column degrees at points other than $x$. Then $`0\le h\le d_{\ast}+1`$, since deleting $x$ costs at most one neighbor at each point.
 
 **Loss for fixed $w,h$.** Set $Z=\lambda\max(w,h)$ and $A=\max(a,tZ)$. The loss for (12) may be taken as
 
@@ -784,7 +784,7 @@ $$
 
 The first expression uses the graph off $x$, and the maximum with 2 in $\lambda\max(h,2)$ keeps $g>0$ in **flex**. The second uses the whole graph, which has normalized size larger by $w\lambda$. Both use the same weight.
 
-**An extra bound for the smaller sizes.** We now also use (5). The routine **bounds** treats each $w=0,\ldots,N$ on $[l,r_0]$. Take $d=\min(d_{\ast},N-w+1)$ by uniqueness on $W$ in $H_0$, and use $G(N,w,d,(1-l)S,2)$ as the good incidence bound on these $N$ points. This uses only that the missing traces on the restricted ground set number at most $(1-l)S$. To distinguish the $h$ of (5) from the graph degree, write
+**An extra bound for the smaller sizes.** We now also use (5). The routine **bounds** treats each $w=0,\ldots,N$ on $[l,r_0]$. Take $`d=\min(d_{\ast},N-w+1)`$ by uniqueness on $W$ in $H_0$, and use $G(N,w,d,(1-l)S,2)$ as the good incidence bound on these $N$ points. This uses only that the missing traces on the restricted ground set number at most $(1-l)S$. To distinguish the $h$ of (5) from the graph degree, write
 
 $$
  h_0=\frac{C_U+G(N,w,d,(1-l)S,2)-4r}S,\qquad P_w=(3(1-r_0)-h_0)_+,
@@ -804,7 +804,7 @@ $$
 \end{aligned} \qquad(13)
 $$
 
-Here $P_w$ uses the interval $[l,r_0]$ with the outside cap $d_{\ast}$. To check the first line, at least $N-w$ missing traces contain $B$. On the other hand a point attaining $h$ gives a triple containing $B$ with at least $(h-1)_+$ outside extensions. Apply (9) to a subset of exactly that many. The missing traces it counts all avoid $B$, so $m\ge T_0-P+M_{(h-1)_+}$. This inequality also holds trivially for zero chosen extensions. There are at least $h-1$ outside edges hitting $B$ and at most $R(w)$ outside edges missing $B$. The first lower bound for $b$ uses the extension count at a point $y$ attaining $i$, exactly as in **low**. This point is $x$ itself when $w\ge h$. At most $R(i)$ edges avoid $yB$. An edge that hits $yB$ and misses $B$ contains $y$ and is not one of the $i$ extensions of $yB$, so there are at most $d_y-i$ of them, and $d_y\le d_x\le r_0S$ because $x$ has maximum degree. The second lower bound is deletion of the pair, by induction at $n-2$. For the upper bound on $b$, add the two full degrees of the pair and subtract the at least $w+(h-1)_+$ edges through both. The last line is (5).
+Here $P_w$ uses the interval $[l,r_0]$ with the outside cap $`d_{\ast}`$. To check the first line, at least $N-w$ missing traces contain $B$. On the other hand a point attaining $h$ gives a triple containing $B$ with at least $`(h-1)_+`$ outside extensions. Apply (9) to a subset of exactly that many. The missing traces it counts all avoid $B$, so $`m\ge T_0-P+M_{(h-1)_+}`$. This inequality also holds trivially for zero chosen extensions. There are at least $h-1$ outside edges hitting $B$ and at most $R(w)$ outside edges missing $B$. The first lower bound for $b$ uses the extension count at a point $y$ attaining $i$, exactly as in **low**. This point is $x$ itself when $w\ge h$. At most $R(i)$ edges avoid $yB$. An edge that hits $yB$ and misses $B$ contains $y$ and is not one of the $i$ extensions of $yB$, so there are at most $d_y-i$ of them, and $d_y\le d_x\le r_0S$ because $x$ has maximum degree. The second lower bound is deletion of the pair, by induction at $n-2$. For the upper bound on $b$, add the two full degrees of the pair and subtract the at least $`w+(h-1)_+`$ edges through both. The last line is (5).
 
 **Averaging two additional statistics.** Put $\xi=w/N$, $p_0'=P/S$, $q_0'=Q'/S$, and
 
@@ -819,7 +819,7 @@ $$
  \qquad \mathbb E Z'\le -6l^2/v.
 $$
 
-Indeed at points $i\ne x$ the full degree excesses $e_i=d_i/S-3/v$ lie in $[0,r_0-3/v]$ by induction, and sum to $4\mu-z-3$. With $B=\lbrace i,j\rbrace $ and $u=r_0-3/v$, we have $X\le(e_i+e_j-u)_+\le e_i e_j/u$. The mean of products over distinct pairs is at most the squared mean by Cauchy. For the second inequality let $a_i$ be the degree in present traces. Then $P+w=a_i+a_j$, $\sum_{B\ni i}w=2a_i$ and $\sum a_i=3zS$. Hence $-\mathbb E Z'=2\sum a_i^2/(NS\binom v2)\ge6z^2/v$.
+Indeed at points $i\ne x$ the full degree excesses $e_i=d_i/S-3/v$ lie in $[0,r_0-3/v]$ by induction, and sum to $4\mu-z-3$. With $B=\lbrace i,j\rbrace $ and $u=r_0-3/v$, we have $`X\le(e_i+e_j-u)_+\le e_i e_j/u`$. The mean of products over distinct pairs is at most the squared mean by Cauchy. For the second inequality let $a_i$ be the degree in present traces. Then $P+w=a_i+a_j$, $\sum_{B\ni i}w=2a_i$ and $\sum a_i=3zS$. Hence $-\mathbb E Z'=2\sum a_i^2/(NS\binom v2)\ge6z^2/v$.
 
 **Checking the certificate.** Each line in [scripts/k4/cert643e.txt](scripts/k4/cert643e.txt) gives $n,lS,r_0 S$, three integers $a',c',J'$, then six integers representing coefficients $A_0,\ldots,A_5$ in units of $10^{-7}$. Use $a=\max(a'/100,32/v)$, $c=c'/100$, $J=J'/100$. The checks are
 
@@ -828,7 +828,7 @@ $$
  \qquad(14)
 $$
 
-The verifier enumerates $0\le w\le N$ and $0\le h\le d_{\ast}+1$. For each such choice (13) is a polygon. In variables $b,P$ it has
+The verifier enumerates $0\le w\le N$ and $`0\le h\le d_{\ast}+1`$. For each such choice (13) is a polygon. In variables $b,P$ it has
 
 $$
  \max(p_0+q_0,g_0,(m_1+3p_0)/4)\le b\le U_1,\qquad
@@ -879,7 +879,7 @@ as inputs.
   are between integers or fractions. Its first 21 lines give, for $n=24,\dots,44$, the number of
   integer degrees that survive the spectral and local tests, the number of certificate rows, and the
   smallest endpoint surplus $\mathcal T-\overline L$ times a million, rounded down. The last three
-  lines give the first and last $n$ of a block, the largest $z_{\ast}$ rounded up, and the smallest
+  lines give the first and last $n$ of a block, the largest $`z_{\ast}`$ rounded up, and the smallest
   margins of **low** and **centered** rounded down, all three times a million. The low margin is the
   right side minus the left side of the strict inequality in **low**. The centred margin is
   $\mathcal T-\overline L$.
@@ -965,8 +965,8 @@ valid, but a later correction that weakens an estimate slightly would reopen som
 for $k=5,6,7$ at finite sizes uses the strengthened spectral inequality (D) of B at larger $n$ than
 B itself did. It is a pointwise inequality valid for every $v\ge2k-1$, and both referees of B
 re-derived it. Rank four from $n=24$ on uses **coarse4** of Section 2.4, which uses the formula only
-for sizes up to 23 (the induction of Part II for $24\le n\le44$ is separate, see Section 7). In Part II both the local cap $z_{\ast}$ and the spectral step carry weight: for
-$n\ge36$ the spectral step excludes nothing below $z_{\ast}S$, so the cap carries the whole upper end
+for sizes up to 23 (the induction of Part II for $24\le n\le44$ is separate, see Section 7). In Part II both the local cap $`z_{\ast}`$ and the spectral step carry weight: for
+$n\ge36$ the spectral step excludes nothing below $`z_{\ast}S`$, so the cap carries the whole upper end
 there, while for $n\le34$ the spectral step does. The spectral bound of Section 7.6 drops one
 nonnegative remainder correction. That only weakens it, and keeping the term would remove 201 more
 of the 56999 survivors.
