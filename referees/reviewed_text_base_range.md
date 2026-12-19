@@ -1,6 +1,6 @@
 # #643 | Distinct disjoint unions on at most three times the edge size
 
-*This is the text as it was submitted for review, by GPT-6.3 Astra (OpenAI). Edited for publication: file names were changed to those used in this repository, and links to programs that this repository does not carry were turned into plain names. Nothing else was changed, so the statements about the literature are the author's own at the time of writing; [README.md](../README.md) says what we found and what is known. The reports on this text are review_A.md. For how to run the programs see [scripts/README.md](../scripts/README.md).*
+*This is the text as it was submitted for review, by GPT-6.3 Astra (OpenAI). Edited for publication: file names were changed to those used in this repository, and links to programs that this repository does not carry were turned into plain names. Braces inside math were written as `\lbrace` and `\rbrace`, so that GitHub renders them. Nothing else was changed, so the statements about the literature are the author's own at the time of writing, and [README.md](../README.md) says what we found and what is known. The reports on this text are review_A.md. For how to run the programs see [scripts/README.md](../scripts/README.md).*
 
 **PROVED** (finite arithmetic checked below). Let $k\ge6$ and $2k+1\le n\le3k$. Call a family of distinct $k$-sets admissible if the unions of its unordered disjoint pairs are all different. Its maximum size is
 \[
@@ -11,7 +11,7 @@ Thus the page's **forcing threshold** is $f(n;k)=\binom{n-1}{k-1}+3$. At $n=2k$ 
 **PROVED**. In the stated range the only maximum families, up to permutation, are
 
 1. a full star at $x$ and two disjoint edges avoiding $x$,
-2. only for $n=3k$, the same construction with one star edge $\{x\}\cup Y$ removed and a third outside edge $Y\cup\{v\}$ inserted. Here $Y$ consists of the $k-1$ points outside the first two edges and $x$, and $v$ belongs to one of those two edges.
+2. only for $n=3k$, the same construction with one star edge $\lbrace x\rbrace \cup Y$ removed and a third outside edge $Y\cup\lbrace v\rbrace $ inserted. Here $Y$ consists of the $k-1$ points outside the first two edges and $x$, and $v$ belongs to one of those two edges.
 
 **CONDITIONAL** (literature scope). The explicit simultaneous range is new as far as I found. The formula and types are those in [Huang, Ma and Yang, Thm 1.2](https://arxiv.org/pdf/2609.37744), stated for sufficiently large $n$ for each fixed $k$. See [README.md](../README.md) for what was searched and what is known. Nothing from their proof is required here.
 
@@ -51,7 +51,7 @@ Write $d_i$ for point degrees. The Gram matrix of the point indicators has diago
  b_i=(d_i-kM/n)/B,\quad
  \sum b_i=0,\quad V-E\le B\sum b_i^2\le V .
 \]
-For distinct $i,j$, compare the $B$ pairs obtained by adjoining $i$ or $j$ to the same $(k-1)$-set outside them. The differences of $f$ take values in $\{-1,0,1\}$ and have mean $b_i-b_j$. The sum of squared deviations from the mean is at most $2E$ by applying $(a-b)^2\le2a^2+2b^2$ to the projection errors on these disjoint pairs of inputs. With $\delta=|b_i-b_j|\le1$, it is at least $B\delta(1-\delta)$ since the second moment is at least the absolute mean. Thus $\delta\le t$ or $\delta\ge1-t$.
+For distinct $i,j$, compare the $B$ pairs obtained by adjoining $i$ or $j$ to the same $(k-1)$-set outside them. The differences of $f$ take values in $\lbrace -1,0,1\rbrace $ and have mean $b_i-b_j$. The sum of squared deviations from the mean is at most $2E$ by applying $(a-b)^2\le2a^2+2b^2$ to the projection errors on these disjoint pairs of inputs. With $\delta=|b_i-b_j|\le1$, it is at least $B\delta(1-\delta)$ since the second moment is at least the absolute mean. Thus $\delta\le t$ or $\delta\ge1-t$.
 
 Sections 5 and 6 verify
 \[
@@ -101,7 +101,7 @@ For a remaining candidate $q$ set $P=\binom q2$ and $aP+b=J(qk,n-1)$ with $0\le 
 \[
  Z=P w(a)+b\binom{c+a-1}{c-1} .
 \]
-Indeed the sum of their intersection sizes is at least $aP+b$, and $w$ has nonnegative nondecreasing first differences. Put $L=\max\{0\le h<k:w(h)\le m\}$ over integers and
+Indeed the sum of their intersection sizes is at least $aP+b$, and $w$ has nonnegative nondecreasing first differences. Put $L=\max\lbrace 0\le h<k:w(h)\le m\rbrace $ over integers and
 \[
  R(v)=\max\{1\le j\le q:J(jk,v)\le L\binom j2\}.
 \]
@@ -158,7 +158,7 @@ Here $(13/10)^{10}(13/3)^3>2^{10}$. Also $\binom{3k}k\le(27/4)^k$ by the binomia
 
 ### 7. Equality and nonextension — PROVED
 
-We have $q=2$ or $3$. In the former case (2) forces disjointness and the star is full. In the latter there is just one missing edge $\{x\}\cup Y$. Some two outside edges intersect since $n-1<3k$. Every intersecting pair meets in exactly one point by (2). Its union with $x$ gives the unique potential double decomposition involving those two outside edges as the respective parts avoiding $x$. Thus one member of the pair must be $Y$ plus the intersection point. There can be at most one outside edge containing $Y$, since $k-1>1$. Both other edges cannot meet that special edge, as they would then contain its same point outside $Y$ and intersect each other. So there is exactly one intersecting pair. Their three-edge union has size $3k-1$, forcing $n=3k$ and type 2.
+We have $q=2$ or $3$. In the former case (2) forces disjointness and the star is full. In the latter there is just one missing edge $\lbrace x\rbrace \cup Y$. Some two outside edges intersect since $n-1<3k$. Every intersecting pair meets in exactly one point by (2). Its union with $x$ gives the unique potential double decomposition involving those two outside edges as the respective parts avoiding $x$. Thus one member of the pair must be $Y$ plus the intersection point. There can be at most one outside edge containing $Y$, since $k-1>1$. Both other edges cannot meet that special edge, as they would then contain its same point outside $Y$ and intersect each other. So there is exactly one intersecting pair. Their three-edge union has size $3k-1$, forcing $n=3k$ and type 2.
 
 Both types work. For a repeated union containing $x$ two distinct outside edges must lie in that union. This never occurs in type 1. In type 2 it occurs only for the intersecting pair and its unique possible union with $x$, where a necessary partner is missing. A repeated union avoiding $x$ would require four outside edges.
 

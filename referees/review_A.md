@@ -1,6 +1,6 @@
 # Review A of reviewed_text_base_range.md (independent referee)
 
-*Edited for publication: file names of the reviewed texts and of the programs were changed to those used in this repository, and the paths of the referee's own scratch files were removed. Nothing else was changed.*
+*Edited for publication: file names of the reviewed texts and of the programs were changed to those used in this repository, and the paths of the referee's own scratch files were removed. Semicolons were replaced by full stops or commas, so that the text passes the lint of this repository. Nothing else was changed.*
 
 Date: 2026-12-18. Text reviewed: `reviewed_text_base_range.md` with `scripts/astra/verify643.py`.
 
@@ -74,7 +74,7 @@ Each step is correct by hand. In addition I evaluated every displayed estimate i
 
 All code is my own.
 
-- Annealing over all families (no centre assumed, several kinds of start) for k = 3 (n = 7, 8, 9), k = 4 (n = 9 to 12), k = 5 (n = 11 to 15) and k = 6 (n = 13, 14, 15). The best value found was exactly S+2 every time, never more. Values: 17, 23, 30; 58, 86, 122, 167; 212, 332, 497, 717, 1003; 794, 1289, 2004. The best local optimum away from a star at (13,6) was 752, against 794.
+- Annealing over all families (no centre assumed, several kinds of start) for k = 3 (n = 7, 8, 9), k = 4 (n = 9 to 12), k = 5 (n = 11 to 15) and k = 6 (n = 13, 14, 15). The best value found was exactly S+2 every time, never more. Values: 17, 23, 30, then 58, 86, 122, 167, then 212, 332, 497, 717, 1003, then 794, 1289, 2004. The best local optimum away from a star at (13,6) was 752, against 794.
 - For all cases with k = 3, 4, for (11,5), (12,5), (14,6) and (15,6) I also classified the optima found: 0 missing star edges, or 1 missing only when n = 3k. So only the two types appeared, also for k = 3, 4, 5.
 - Fixed centre and fixed q: annealed minimum number m of missing star edges for (7,3), (8,3), (9,3), (9,4), (10,4), (12,4), (11,5), (15,5), (13,6), with q up to 12 to 24. A larger family needs m < q-2. This never happened. At (13,6), q = 3, 4, 5, 6 gave m = 6, 10, 14, 16.
 - Exact solver (HiGHS, with my own formulation): size S+3 is infeasible for (7,3), (8,3) and (9,4).

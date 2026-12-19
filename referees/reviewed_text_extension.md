@@ -1,11 +1,9 @@
 # #643 | Distinct disjoint unions from $k=10$ on
 
-*This is the text as it was submitted for review, by GPT-6.3 Astra (OpenAI). Edited for publication: file names were changed to those used in this repository, and links to programs that this repository does not carry were turned into plain names. Nothing else was changed, so the statements about the literature are the author's own at the time of writing; [README.md](../README.md) says what we found and what is known. The reports on this text are review_C.md. For how to run the programs see [scripts/README.md](../scripts/README.md).*
+*This is the text as it was submitted for review, by GPT-6.3 Astra (OpenAI). Edited for publication: file names were changed to those used in this repository, and links to programs that this repository does not carry were turned into plain names. The displayed formula of the first paragraph was set as inline math, a hyphen before a formula was replaced by a space, and braces and a thin space inside math were written as `\lbrace`, `\rbrace` and `\thinspace`, so that GitHub renders them. Nothing else was changed, so the statements about the literature are the author's own at the time of writing, and [README.md](../README.md) says what we found and what is known. The reports on this text are review_C.md. For how to run the programs see [scripts/README.md](../scripts/README.md).*
 
 **PROVED with exact arithmetic**, using [the earlier results](reviewed_text.md) for the indicated starting ranges. Let $F\subseteq\binom{[n]}k$. Suppose all unions of unordered disjoint pairs from $F$ are distinct. For $k\ge4$ and $n\ge2k+1$,
-\[
- \max |F|=f(n;k)-1=M=\binom{n-1}{k-1}+\lfloor(n-1)/k\rfloor
-\]
+$\max |F|=f(n;k)-1=M=\binom{n-1}{k-1}+\lfloor(n-1)/k\rfloor$
 throughout the following ranges. In particular **$k_1=10$** works uniformly in $n$.
 
 | $k$ | Proved here and in A/B | Remaining gaps in these explicit bounds |
@@ -18,9 +16,9 @@ throughout the following ranges. In particular **$k_1=10$** works uniformly in $
 | 5 | $11$–$55$ | $n\ge56$ |
 | 4 | $9$–$23$ | $n\ge24$ |
 
-**PROVED**. In the proved ranges the only maxima up to permutation are a full star at $x$ plus a maximum matching off $x$, and the following exchange only if $k\mid n$. Let $Y$ be the $k-1$ unused points off $x$ and replace $\{x\}\cup Y$ by $\{a\}\cup Y$ for a matched point $a$.
+**PROVED**. In the proved ranges the only maxima up to permutation are a full star at $x$ plus a maximum matching off $x$, and the following exchange only if $k\mid n$. Let $Y$ be the $k-1$ unused points off $x$ and replace $\lbrace x\rbrace \cup Y$ by $\lbrace a\rbrace \cup Y$ for a matched point $a$.
 
-**CONJECTURE**. The same formula and classification hold throughout the gaps. The unbounded rows describe the limits of these explicit bounds. The fixed-$k$ results below already settle sufficiently large $n$ there. I have no effective cutoff for $4,5,6$.
+**CONJECTURE**. The same formula and classification hold throughout the gaps. The unbounded rows describe the limits of these explicit bounds. The fixed $k$ results below already settle sufficiently large $n$ there. I have no effective cutoff for $4,5,6$.
 
 **Reading guide.** The next two lemmas and the short proof immediately after them give a complete argument for $k\ge10000$ with no computer checks or reliance on A/B. The rest sharpens it for smaller $k$. For those results use [A](reviewed_text_base_range.md) and [B](reviewed_text.md) as cited, subject to their review.
 
@@ -62,7 +60,7 @@ by counting $\binom k2$ splits per edge. Call rows compatible when they intersec
 The following refinement of the link deletion from [Huang–Ma–Yang, §6](https://arxiv.org/pdf/2609.37744) and [B](reviewed_text.md) will leave each point pair with compatible rows. In the link of $w$ the bipartite edges are $Ay$ for kept $(A,wy)$. Process links successively, removing a deleted triple from both of its links. Target all incompatible row pairs with at least two common neighbours in the current link. Record all point pairs with incompatible common rows there. A record is counted separately in each link. We delete until all targets lose all common neighbours.
 
 * For a target with zero or one common neighbour, remove one incident edge if needed to eliminate the common neighbour and retire the target. Otherwise take a target incident with $A$ and a common neighbour $y$. For every neighbour $a$ of $y$ targeted with $A$, delete $ay$ and retire that target. For every other neighbour $z$ of $A$ recorded with $y$, delete $Az$ and retire that record.
-* In addition, consider incompatible pairs $a,d$ of rows both compatible with $A$, with all three rows adjacent before this step to $y$ and a common $z\ne y$. Delete $ay$ or $dy$ for each such pair. Charge at most one per $(A,\{a,d\})$.
+* In addition, consider incompatible pairs $a,d$ of rows both compatible with $A$, with all three rows adjacent before this step to $y$ and a common $z\ne y$. Delete $ay$ or $dy$ for each such pair. Charge at most one per $(A,\lbrace a,d\rbrace )$.
 
 Indeed retired targets lose all common neighbours, since any other one gives a record with $y$. For a retired record $yz$, any pair of incompatible surviving common rows would have been compatible with $A$ individually (otherwise targeted), so it was covered by the extra deletions. These facts preserve both lists as supersets of what is required. A charged triple loses every common neighbour of its three rows, since every other common neighbour gave a record with $y$ by incompatibility of $a,d$.
 
@@ -168,7 +166,7 @@ For convenience, all exponential comparisons in these paragraphs follow from $(2
 
 **Finding a centre for $n\ge k^7$.** Use the rows and link deletion above with $t=b$ layers, repeating the block of order the least power of two at least $b$ and discarding fewer than $4k^3$ points. In units of $\binom n2$, the expected initial count is at least $0.98k$, and deletion costs at most 3 apart from records.
 
-For each point pair $yz$ the expected records cost at most 4. A record in the link of $w$ needs two common completions $wA,wB$ of $y,z$ with disjoint sampled rows $A,B$, writing juxtaposition for union. Thus their intersection is exactly $\{w\}$. If all common completions have a common point allow one. If they have no two-point cover, cover them by $p^3$ triples by branching three times. Starting from the empty set, extend each partial choice in all ways by one point of a fixed member avoiding that choice. This costs at most $p^4 q_2<1$ including the choice of record point. For a cover $a,b'$ take the members avoiding $a$ and remove $b'$. If these share a point $c$, then outside $a,b',c$ a witness row must contain $b',c$ and complete the record point. This costs at most $p q_2$ by counting members through $b',c$ and choosing that point. Otherwise members avoiding $b'$ must use $a$ and hit this last family, so contain one of $b^2$ triples through $a$ by two steps of branching. Outside the cover some witness is such a member, costing at most $p b^2q_2$. Here $q_2<2k^2/n$ as above.
+For each point pair $yz$ the expected records cost at most 4. A record in the link of $w$ needs two common completions $wA,wB$ of $y,z$ with disjoint sampled rows $A,B$, writing juxtaposition for union. Thus their intersection is exactly $\lbrace w\rbrace $. If all common completions have a common point allow one. If they have no two-point cover, cover them by $p^3$ triples by branching three times. Starting from the empty set, extend each partial choice in all ways by one point of a fixed member avoiding that choice. This costs at most $p^4 q_2<1$ including the choice of record point. For a cover $a,b'$ take the members avoiding $a$ and remove $b'$. If these share a point $c$, then outside $a,b',c$ a witness row must contain $b',c$ and complete the record point. This costs at most $p q_2$ by counting members through $b',c$ and choosing that point. Otherwise members avoiding $b'$ must use $a$ and hit this last family, so contain one of $b^2$ triples through $a$ by two steps of branching. Outside the cover some witness is such a member, costing at most $p b^2q_2$. Here $q_2<2k^2/n$ as above.
 
 Call a triple dense if its conditional edge density exceeds $1/10$. If none exists, for any column pair all conditional proportions $s_i$ of completing rows through $i$ are at most $1/10$. As above each point has at most $b$ trials with success probabilities even after earlier trials at most $2s_i$. The probability of at least $b/2$ successes is at most $2^b(2s_i)^{b/2}$ by a union bound. Summing over points and averaging uses $\mathbb E\sum_i s_i\le k+1$, so this happens anywhere with probability at most $10(k+1)(2/\sqrt5)^b<0.01$. Hence the expected surviving count is at most $0.51b$ per pair, contradicting $0.98k-7$.
 
@@ -177,7 +175,7 @@ By (1), a trace with extension density at least $0.05$ has total excess greater 
 **Finishing when $v\ge100k^3$.** From either centre bound $\delta=m/S<0.01$. Let $U$ be the $u$ heavy singletons and $W$ the remaining points off $x$. Every trace has at most one $W$-extension in $H$. Each heavy singleton misses at least fraction $0.49$ through it by avoiding $k$ points. For any subset of $U$ of size $yv/p$, a random trace hits it with probability at least $y-y^2/2$ by the first two inclusion-exclusion terms, and hits it while present with probability at most $0.51y$. Hence $\delta\ge0.49y-y^2/2$. This excludes any such $y$ in $[0.04,0.05]$, so $u/v\le3\delta/p$.
 
 Discard outside edges hitting $U$. Those using both parts number at most
-$\sum_{i=1}^{p}\binom ui\binom{v-u}{p-i}\, i/(k-i)\le uS/(v-u-k+2)$
+$\sum_{i=1}^{p}\binom ui\binom{v-u}{p-i}\thinspace  i/(k-i)\le uS/(v-u-k+2)$
 by charging their $W$-deletions and shifting $i$ down by one. Those in $U$ number at most $\binom up+r$ by induction. Thus more than $0.99m$ edges remain and more than $0.9km$ incidences are good, meaning deletion of the incident point leaves a present trace. Indeed the missing traces lose at most $m$ incidences.
 
 Let $\Delta_i$ be the largest retained degree of an $i$-set. We have
@@ -234,7 +232,7 @@ $M=S+r$, where $v=n-1$, $S=\binom v{k-1}$ and $r=\lfloor v/k\rfloor$, in all the
 | 30 | 7295139595 | 17496000000 |
 | 31 | 14954541911 | 22010091289 |
 
-**CONDITIONAL** on the literature check. The fixed-$k$ result is due independently to [Huang, Ma and Yang](https://arxiv.org/pdf/2609.37744) and Yilin Liu (manuscript of 27 September 2026, with a Lean package). Credit to Liu also for $m\ge\binom{c+h-1}c$ and the local lemma with fewer than $n-2k+1$ missing star edges for $n\ge2k+1$. These details about Liu come from the novelty notes supplied with the text. See also [Das and Tran, Theorem 1.2](https://arxiv.org/pdf/1412.7885) on stability for few disjoint pairs, and [Balogh et al., Proposition 5.2](https://arxiv.org/pdf/1802.08018) on supersaturation.
+**CONDITIONAL** on the literature check. The fixed $k$ result is due independently to [Huang, Ma and Yang](https://arxiv.org/pdf/2609.37744) and Yilin Liu (manuscript of 27 September 2026, with a Lean package). Credit to Liu also for $m\ge\binom{c+h-1}c$ and the local lemma with fewer than $n-2k+1$ missing star edges for $n\ge2k+1$. These details about Liu come from the novelty notes supplied with the text. See also [Das and Tran, Theorem 1.2](https://arxiv.org/pdf/1412.7885) on stability for few disjoint pairs, and [Balogh et al., Proposition 5.2](https://arxiv.org/pdf/1802.08018) on supersaturation.
 
 **COMPUTED**. For $9\le k\le31$, the first missing size already gives $Q>S/2$ in B's `single`, so the spectral bridge fails. For $4\le k\le8$, at the first missing size the same routine gives $1480,4471,733653,276445347,125022282141$ respectively. For 4 the centre estimate has already failed badly. For 5 through 8 the estimate is still useful but the inside-union certificate fails. The first sizes with $Q>S/2$ are $24,56,129,290,642$. These are tests of the implications with the preceding bound assumed. A failed test is no obstruction to the theorem itself.
 
@@ -306,7 +304,7 @@ Take $U$ the $u$ heavy singletons off $x$ and $W$ the other points off $x$. Each
 \]
 With $a=0.62$, $G>0.155$ at $a$ and $a+p/v$. By concavity this excludes $pu/v\ge a$ (take the first possible subset size). Hence $u/v\le s\delta/p$ for $s=a/G(a)$.
 
-Apply the weighted count before (1) with $v$ points and $w=v-u$. Omitting the all-$W$ term, the number of edges meeting both parts is at most $\binom{v+1}k/(w+1)-\binom wp/k$. Since $\binom wp/S\ge1-pu/(v-p+1)$, and edges in $U$ number at most $\binom up+r$ by induction or direct counting, at least $(1-\ell)m$ edges remain entirely in $W$, where
+Apply the weighted count before (1) with $v$ points and $w=v-u$. Omitting the all $W$ term, the number of edges meeting both parts is at most $\binom{v+1}k/(w+1)-\binom wp/k$. Since $\binom wp/S\ge1-pu/(v-p+1)$, and edges in $U$ number at most $\binom up+r$ by induction or direct counting, at least $(1-\ell)m$ edges remain entirely in $W$, where
 \[
  \ell=\frac{s}{pk}\left(\frac1{1-a/p}+\frac{pv}{v-p+1}\right)+\frac{s}{p}(a/p)^{p-1}.
 \]
@@ -400,7 +398,7 @@ This forces a degree greater than $z_{\max}S$, impossible in the auxiliary stage
 For the second inequality compare to independent trials. Start with zero-one weights on the population, sample $p$ distinct positions and run independent Bernoulli trials with their weights. Averaging two weights preserves the mean payoff when just one is sampled and decreases it weakly when both are sampled by concavity. Equalizing gives the binomial comparison. $G_2$ is concave by the same binomial second-difference calculation. At $a=0.85$ and $a+p/v$ it exceeds $0.18$. Therefore $u/v\le s\delta/p$ with $s=a/G_2(a)$, and $u/v<a/p$.
 
 The count in the proof of (1), now on $v$ points with $w=v-u$, bounds edges using both parts by
-$\binom{v+1}k/(w+1)-\binom wp/k$, omitting the all-$W$ term of that **sum**. Since $\binom wp/S\ge1-pu/(v-p+1)$, including the edges entirely in $U$ by Füredi costs at most $\ell m$ in total, where
+$\binom{v+1}k/(w+1)-\binom wp/k$, omitting the all $W$ term of that **sum**. Since $\binom wp/S\ge1-pu/(v-p+1)$, including the edges entirely in $U$ by Füredi costs at most $\ell m$ in total, where
 \[
  \ell=\frac{s}{pk}\left(\frac1{1-a/p}+\frac{pv}{v-p+1}\right)+3.5(s/p)(a/p)^{p-1}.
 \]

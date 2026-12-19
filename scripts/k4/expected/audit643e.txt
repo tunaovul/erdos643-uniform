@@ -1,0 +1,3 @@
+degree candidates, survivors, rows 112876 56999 68
+nonempty polygons, checked vertices 44990 256589
+matching cases requiring exclusion 48436

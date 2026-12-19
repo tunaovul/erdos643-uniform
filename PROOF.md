@@ -1,6 +1,6 @@
 # Disjoint pairs with distinct unions: the proof
 
-This file proves the theorem stated in [README.md](README.md). It is self-contained. We assume elementary linear algebra and probability, and the inequalities of Cauchy–Schwarz and Markov. A finite number of cases is checked by a program, and [Section 11](#11-the-finite-part) says exactly which cases and which inequalities. No human expert has checked the proof, and it is not formalized. [EXTENSION.md](EXTENSION.md) lowers the threshold $k\ge32$ to $k\ge10$ and proves the same theorem for $k\ge10^4$ without any computation; it has one referee, where this file has two.
+This file proves the theorem stated in [README.md](README.md). It is self-contained. We assume elementary linear algebra and probability, and the inequalities of Cauchy–Schwarz and Markov. A finite number of cases is checked by a program, and [Section 11](#11-the-finite-part) says exactly which cases and which inequalities. No human expert has checked the proof, and it is not formalized. [EXTENSION.md](EXTENSION.md) lowers the threshold $k\ge32$ to $k\ge10$ and proves the same theorem for $k\ge10^4$ without any computation. It has one referee, where this file has two.
 
 | Section | Content |
 |---|---|
@@ -749,9 +749,9 @@ From $k$ to $k+1$ the quotient of the two sides is multiplied by at least $g\big
 | 8 | 278 |
 | $9\le k\le31$ | $\left\lfloor k\sqrt{\binom{2k}k/2}\right\rfloor$ |
 
-For example, the last line is $1403$ for $k=9$ and $14954541910$ for $k=31$. These ranges are **not proved in this file**. The additional inequalities are in the original text, [referees/reviewed_text.md](referees/reviewed_text.md), and they were checked by the referees. The finite verification is in [scripts/astra/](scripts/astra/), with a second, independently written program in [scripts/referee/small_k.py](scripts/referee/small_k.py). The limits are limits of the method. We know no counterexample beyond them, and for each fixed $k\ge4$ the statement is known for all sufficiently large $n$ (Huang, Ma and Yang; Liu).
+For example, the last line is $1403$ for $k=9$ and $14954541910$ for $k=31$. These ranges are **not proved in this file**. The additional inequalities are in the original text, [referees/reviewed_text.md](referees/reviewed_text.md), and they were checked by the referees. The finite verification is in [scripts/astra/](scripts/astra/), with a second, independently written program in [scripts/referee/small_k.py](scripts/referee/small_k.py). The limits are limits of the method. We know no counterexample beyond them, and for each fixed $k\ge4$ the statement is known for all sufficiently large $n$ (Huang, Ma and Yang, and Liu).
 
-[EXTENSION.md](EXTENSION.md) goes past this table. It removes the upper limit for every $k\ge10$, raises the last four entries above to $55$, $128$, $289$ and $641$, adds the ranges $n\ge10^6$, $n\ge60000$ and $n\ge20000$ for $k=7,8,9$, and proves Theorem 1 again for $k\ge10^4$ by an argument that uses no computation. It has one referee, where this file has two.
+[EXTENSION.md](EXTENSION.md) goes past this table. It removes the upper limit for every $k\ge10$, raises the last four entries above to $55$, $128$, $289$ and $641$, adds the ranges $n\ge10^6$, $n\ge60000$ and $n\ge20000$ for $k=7,8,9$, and proves Theorem 1 again for $k\ge10^4$ by an argument that uses no computation. It has one referee, where this file has two. [EXTENSION_K4.md](EXTENSION_K4.md) then closes every remaining gap for $4\le k\le9$.
 
 **The case of triples is different.** For $k=3$ the formula is false for some $n$. Zhang proves that the maximum is at most $\binom n2$ for every $n$, with equality for all $n\ge5$ with $n\equiv1,5\pmod{20}$. This exceeds $\binom{n-1}2+\lfloor\frac{n-1}3\rfloor$.
 

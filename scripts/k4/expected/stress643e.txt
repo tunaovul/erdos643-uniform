@@ -1,0 +1,4 @@
+maximal intersecting triple systems on seven points 6127
+graph inequalities 4000
+loss probes 48000
+centres and pairs 1100 52500

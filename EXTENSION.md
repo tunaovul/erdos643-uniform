@@ -8,10 +8,11 @@ $n\ge2k+1$. This file does two further things.
   Lemmas 1, 2, 3, 4, 6, 7, 11 and 16, whose proofs there use no computation either. It is
   [Section 2](#2-a-proof-with-no-computation-for-large-k).
 - It lowers the uniform threshold from $k\ge32$ to $k\ge10$, and extends the finite ranges for
-  $k=5,\dots,9$. [Section 6](#6-what-is-left) lists exactly what is still open.
+  $k=5,\dots,9$. [Section 6](#6-what-is-left) lists exactly what is still open here, and
+  [EXTENSION_K4.md](EXTENSION_K4.md) closes those gaps for $k=4,\dots,9$.
 
 Status: the proof of this file was found by GPT-6.3 Astra and refereed by one Claude session, which
-accepted it and asked for one missing reason and seven corrections of the text; all of them are
+accepted it and asked for one missing reason and seven corrections of the text. All of them are
 worked in here. See [referees/review_C.md](referees/review_C.md) and
 [referees/README.md](referees/README.md). It has one referee, where the result of PROOF.md has two.
 No human expert has checked it, and none of it is formalized.
@@ -54,7 +55,7 @@ The proof is in three parts, and only the first is new here.
 |---|---|
 | $k\ge10^4$ | [Section 2](#2-a-proof-with-no-computation-for-large-k) of this file, self-contained and computation-free |
 | $32\le k\le9999$ | [PROOF.md](PROOF.md) |
-| $10\le k\le31$ | [Section 3](#3-all-n-for-k-from-10-to-31) of this file for $n$ above the endpoint of the next table, and the two earlier texts [referees/reviewed_text_base_range.md](referees/reviewed_text_base_range.md) and [referees/reviewed_text.md](referees/reviewed_text.md) for $n$ below it. Those two texts are **not rewritten here**; they are the versions that reviews A, B1 and B2 read |
+| $10\le k\le31$ | [Section 3](#3-all-n-for-k-from-10-to-31) of this file for $n$ above the endpoint of the next table, and the two earlier texts [referees/reviewed_text_base_range.md](referees/reviewed_text_base_range.md) and [referees/reviewed_text.md](referees/reviewed_text.md) for $n$ below it. Those two texts are **not rewritten here**. They are the versions that reviews A, B1 and B2 read |
 
 The endpoints below $k=32$ are those of the table in [PROOF.md](PROOF.md), Section 12, where they
 are stated without proof for the same reason. They are
@@ -67,8 +68,8 @@ raise the endpoints for $k=5,\dots,9$ but leave gaps.
 
 **What the short proof costs and buys.** It is shorter than PROOF.md and needs no program,
 but it is not stronger: it proves the same statement on a smaller set of $k$. The two proofs share
-the elementary lemmas and the idea of random rows; they differ in how the centre is found. PROOF.md
-chooses a point of maximum degree and controls all degrees at once by the spectrum; Section 2 uses a
+the elementary lemmas and the idea of random rows, and they differ in how the centre is found. PROOF.md
+chooses a point of maximum degree and controls all degrees at once by the spectrum, while Section 2 uses a
 trace with many extensions, which gives a point of degree above $0.99S$ directly and needs no finite
 check at the joints of the ranges. For $10\le k\le31$ that second route is what makes an unbounded
 range possible at all: the test of PROOF.md, Section 9.3 fails for every $k\le31$, however large $n$
@@ -114,10 +115,10 @@ $i=\lfloor(w+1)t\rfloor$ is uniform on $\lbrace0,\dots,w\rbrace$ and satisfies $
 $y\mapsto(1-y/N_1)^p$ has slope at most $p/N_1$ in absolute value. Hence the last sum, divided by
 $S$, is at most
 
-$$\int_0^1(1-at)^p\,\mathrm dt+\frac p{N_1}=\frac1k\sum_{j=0}^{k-1}(1-a)^j+\frac p{N_1}.$$
+$$\int_0^1(1-at)^p\thinspace\mathrm dt+\frac p{N_1}=\frac1k\sum_{j=0}^{k-1}(1-a)^j+\frac p{N_1}.$$
 
 The edges that avoid $T\cup W$ form an admissible family on $u_1$ points, so by induction there are
-at most $\binom{u_1-1}{k-1}+\lfloor\frac{u_1-1}k\rfloor\le\binom{u_1}p+r$ of them; for $u_1 < 2k$ the
+at most $\binom{u_1-1}{k-1}+\lfloor\frac{u_1-1}k\rfloor\le\binom{u_1}p+r$ of them. For $u_1 < 2k$ the
 same bound holds because $\binom{u_1}k\le\binom{u_1}p$ there. And $\binom{u_1}p/S\le(1-a)^p$. Finally at least
 $M-\sum_{i\in T}d_i$ edges avoid $T$, and $\sum_{i\in T}d_i=S(p^2/v+\sum_{i\in T}e_i)$ while
 $M/S=1+r/S$. Collecting the four estimates gives the lemma. $\square$
@@ -145,9 +146,9 @@ copies of this block and discarding the fewer than $4k^3$ remaining points keeps
 gives $n'$ points carrying $n'$ rows in $b$ layers, with $n'\ge n-4k^3$.
 
 Now inject these $n'$ points into $[n]$ uniformly at random. Each single row is a uniformly
-distributed $b$-set; rows of one block and layer are disjoint; a row meets at most $b(b-1)$ other
-rows. Call two rows *compatible* when they meet. Keep the pair $(A,yz)$, for a row $A$ and two
-points $y,z\notin A$, when $A\cup\lbrace y,z\rbrace\in\mathcal F$; we then say that $A$ *completes*
+distributed $b$-set, rows of one block and layer are disjoint, and a row meets at most $b(b-1)$
+other rows. Call two rows *compatible* when they meet. Keep the pair $(A,yz)$, for a row $A$ and two
+points $y,z\notin A$, when $A\cup\lbrace y,z\rbrace\in\mathcal F$, and we then say that $A$ *completes*
 $yz$. Counting the $\binom k2$ splits of each edge, the expected number of kept pairs is at least
 
 $$\Pi\cdot I,\qquad I=\frac{n'}n\cdot k\cdot\frac{(n-k+2)(n-k+1)}{n(n-1)} . \qquad (2.1)$$
@@ -158,9 +159,9 @@ makes its cost explicit: in a step at the row $A$ and the common neighbour $y$ o
 every pair of incompatible rows $a,d$ that are both compatible with $A$ and are both joined to $y$
 and to a common point $z\ne y$, one of the edges $ay$, $dy$. The two invariants and the charging
 are those of Lemma 16, and the same three facts are needed: a retired target has no common
-neighbour left, because any other one would have been recorded with $y$; a retired record is safe,
+neighbour left, because any other one would have been recorded with $y$, a retired record is safe,
 because a surviving incompatible pair of its common rows would have been compatible with $A$
-individually and so was covered by the extra deletions; and a charged triple loses every common
+individually and so was covered by the extra deletions, and a charged triple loses every common
 neighbour of its three rows. The charge cannot recur in another link either: the common completing
 pairs of $a$ and $d$ intersect pairwise by Lemma 1, so they form a star or a triangle, and in this
 link two of them pass through $\omega$, so the pair is targeted and at most one such pair survives
@@ -205,7 +206,7 @@ $$kq\le v+m\Bigl(1+\sum_{i=2}^hi\eta_i\Bigr). \qquad (2.3)$$
 
 With $h=1$ this reads $(k-1)m\le v-kr\le k-1$, so $h\ge2$. If $c\ge1.1k$, then successive quotients
 of the $\eta_i$ are $(k-i)/(c+i)\le10/11$, the bracket in (2.3) is below $242$, and
-$(k-242)w(2)\le(k-242)m\le k-1$ is false; so $h\ge k/2$.
+$(k-242)w(2)\le(k-242)m\le k-1$ is false. So $h\ge k/2$.
 
 ### 2.4 A centre up to $n=k^7$
 
@@ -230,7 +231,7 @@ $q\le3$, and in fact $q\le2$, which is $m\le0$.
 
 **The case** $2\le c\le1.1k$. Put $P_c=\binom n{2k}/D$. Then $G\ge D/k$, $P_c\ge1$, and (2.4) gives
 $q\le10kP_c$. Four outside edges have $4k$ incidences with $v < 3.1k$ points, so some two of them
-meet in more than $(4k-v)/6\ge0.15k$ points and $q > m\ge w(h) > 100$; averaging over all pairs by
+meet in more than $(4k-v)/6\ge0.15k$ points and $q > m\ge w(h) > 100$. Averaging over all pairs by
 Cauchy–Schwarz then gives $h\ge(qk^2/v-k)/(q-1) > 0.3k$. For a fixed such $h$ the quotient
 $w(h)/P_c$ is a product over $i\le c$ of factors whose numerator minus denominator decreases in $i$,
 so it is smallest at $c=2$ or at $c=\lfloor1.1k\rfloor$. At $c=2$ it exceeds $10k$, since $P_2 < 5$.
@@ -244,7 +245,7 @@ $\binom{2k}k\ge4^k/(2k+1)$ and a factor of at most $8/5$ per step beyond $n=3k$ 
 Again $w(h) > 10kP_c$, which contradicts $q > m\ge w(h)$ and $q\le10kP_c$. So $m\le1$.
 
 **The third case.** Let $c\ge1.1k$, that is $\tau\ge3.1$. Put $\Theta=K/D=(\tau-1)S/D$. The quotient $S/D$
-decreases in $n$ and is at most $2(2k+1)(27/16)^k$ at $n=3k$; also $G\ge D/2$ and
+decreases in $n$ and is at most $2(2k+1)(27/16)^k$ at $n=3k$. Also $G\ge D/2$ and
 $\binom n{2k}=\tau(\tau-1)DS/(2J)$. With $J\ge4^k/(4k+2)$, (2.4) gives $q/S\le k^{14}/J$ and
 $q/D < 1/2$. Then $D-m > D/2$ and Lemma 6, applied to the $2k$-sets through $x$, gives
 
@@ -262,8 +263,8 @@ $$q > m\ge w(h)\ge\binom{c+j}j\ge3^{-j}\binom vj,\qquad \binom kj\ge\frac{2^k}{2
 
 the middle step because $v/(c+1) < 3$ here. Hence $q\binom ks\ge2\binom vs$ for every $s\le j$. Now
 expand $w(i)=\sum_s\binom{c-1}{s-1}\binom is$ by Vandermonde and count the ordered pairs of
-different outside edges through $s$-sets by Cauchy–Schwarz, subtracting the diagonal $q\binom ks$;
-the last display shows that the diagonal costs at most half for $s\le j$. So the sum of
+different outside edges through $s$-sets by Cauchy–Schwarz, subtracting the diagonal $q\binom ks$,
+and the last display shows that the diagonal costs at most half for $s\le j$. So the sum of
 $w(|A\cap B|)$ over ordered pairs of different outside edges, divided by $q^2$, is at least
 $\frac12\sum_{s\le j}T_s$ with $T_s=\binom{c-1}{s-1}\binom ks^2/\binom vs$. The full sum
 $\sum_{s=1}^kT_s$ equals $J/\Theta$, by the same count applied to all $K$ $k$-sets in $X$ and to
@@ -293,7 +294,7 @@ $$(2\tau)^d\ge\frac D{w(h)}\ge\frac Dq\ge\frac J{2\Theta}. \qquad (2.7)$$
 
   $$\frac\ell k\ln(6k\Theta)\le\frac{\ln(202k^2)\ln(606k^3)}k+\frac{\ln(2\tau)}{\tau-2} < 0.1+0.4,\qquad \frac{s\ell}k > 0.99 .$$
 
-  Both upper bounds decrease, the first in $k$ from $10^4$ and the second in $\tau$ from $10$; at
+  Both upper bounds decrease, the first in $k$ from $10^4$ and the second in $\tau$ from $10$. At
   those points use $\ln(202\cdot10^8) < 24$, $\ln(606\cdot10^{12}) < 35$ and $\ln20 < 4$.
 
 So (2.6) is false and $m\le1$ in this range.
@@ -303,12 +304,12 @@ So (2.6) is false and $m\le1$ in this range.
 Here we no longer take a point of maximum degree. Use the rows of 2.2. By (2.1) the expected number
 of kept pairs per point pair is at least $0.98k$, because $n'/n\ge1-4k^3/n$, and by (2.2) the
 deletion costs at most $X_0+C_1 < 3$ apart from the records. A *record* of the point pair $yz$ is a
-point $\omega$ in whose link $y$ and $z$ have two incompatible, that is disjoint, common rows $A,B$;
+point $\omega$ in whose link $y$ and $z$ have two incompatible, that is disjoint, common rows $A,B$,
 equivalently $\lbrace\omega\rbrace\cup A$ and $\lbrace\omega\rbrace\cup B$ are both common
 completions of $\lbrace y\rbrace$ and $\lbrace z\rbrace$ and $A\cap B=\emptyset$.
 
 **The expected number of records of one pair is at most four.** Let $\mathcal I$ be the family of
-common completions of $\lbrace y\rbrace$ and $\lbrace z\rbrace$; its members have $p$ points and
+common completions of $\lbrace y\rbrace$ and $\lbrace z\rbrace$. Its members have $p$ points and
 intersect pairwise by Lemma 1. Let $\zeta$ be the least size of a set that meets every member.
 
 - $\zeta\le1$: only the common point can be a record, so allow one.
@@ -330,9 +331,9 @@ intersect pairwise by Lemma 1. Let $\zeta$ be the least size of a set that meets
     $\mu_2$. Fix $A$. Let $\omega'$ be another record point with the same row $A$, and let
     $\lbrace\omega'\rbrace\cup B'$ be its second witness. Then
     $\lbrace\omega\rbrace\cup A$ and $\lbrace\omega'\rbrace\cup B'$ are common completions, so they
-    meet; $A\cap B'=\emptyset$ and $\omega'\notin A$, so $\omega\in B'$. Also $B'$ avoids $g_2$,
+    meet. Now $A\cap B'=\emptyset$ and $\omega'\notin A$, so $\omega\in B'$. Also $B'$ avoids $g_2$,
     being disjoint from $A$, hence $\lbrace\omega'\rbrace\cup B'$ contains $g_1$, and
-    $g_1\in B'$ because $\omega'\ne g_1$; and $\omega\ne g_1$. So every record point with row $A$
+    $g_1\in B'$ because $\omega'\ne g_1$, and $\omega\ne g_1$. So every record point with row $A$
     lies in $\lbrace\omega'\rbrace\cup(B'\setminus\lbrace g_1\rbrace)$, a set of $b$ points, and the
     cost is at most $b\mu_2$. In total at most $1+(2p+b)\mu_2$.
   - Otherwise every member contains at least two of $g_1,g_2,g_3$. Two witnesses of one record
@@ -345,7 +346,7 @@ Since $\mu_2 < 2k^2/n\le2/k^5$, every case is below $4$.
 $1/10$. Suppose no triple is dense. Fix a point pair $yz$, let $\varsigma_i$ be the conditional
 proportion of $b$-sets through the point $i$ that complete $yz$, so $\varsigma_i\le1/10$ for every
 $i$ off the pair and $\sum_i\varsigma_i=nd(yz)$, where $d(yz)$ is the proportion of all $b$-sets
-that complete $yz$. Averaged over the pairs, $nd(yz)$ is at most $nM/N\le k+1$; it is an upper bound
+that complete $yz$. Averaged over the pairs, $nd(yz)$ is at most $nM/N\le k+1$. This is an upper bound
 and not an identity, the missing factor being $\binom{n-b}2/\binom n2$. Each point carries at most
 $b$ trials, with conditional success probability at most $2\varsigma_i$ by the exposure bound of
 2.2, so the probability that at least $b/2$ of them succeed is at most $2^b(2\varsigma_i)^{b/2}$ by
@@ -380,7 +381,7 @@ it as a missing trace, because $w(k-1)/\binom{v-1}{k-2}\ge1-k(k-2)/(v-k+2)\ge0.9
 $Z\subseteq U$ of $yv/p$ points a uniform trace meets $Z$ with probability at least $y-y^2/2$, by
 the first two terms of inclusion and exclusion, and it meets $Z$ and is present with probability at
 most $0.51y$, by summing over the points of $Z$. Hence $\delta\ge0.49y-y^2/2$, which is false for
-$y\in[0.04,0.05]$; taking $Z$ of the first possible size excludes $pu/v\ge0.04$, and then
+$y\in[0.04,0.05]$. Taking $Z$ of the first possible size excludes $pu/v\ge0.04$, and then
 $\delta\ge0.465pu/v$ gives
 
 $$\frac uv\le\frac{3\delta}p .$$
@@ -398,7 +399,7 @@ incidences of the remaining edges are *good*: deleting the point leaves a presen
 
 Let $\Delta_i$ be the largest number of remaining edges through a common set of $i$ points. Off a
 fixed $i$-set there are at most $m\eta_i$ heavy extensions, and any two of the others meet beyond the
-$i$-set; fixing one of them and counting the others through its $k-i$ further points gives
+$i$-set. Fixing one of them and counting the others through its $k-i$ further points gives
 $\Delta_i\le1+m\eta_i+(k-i)(\Delta_{i+1}-1)$, so with $\Delta_k=1$ and
 $\eta_i\le2(k/(v-2k))^{i-1}$,
 
@@ -406,10 +407,10 @@ $$\Delta_3\le1+3m\Bigl(\frac kv\Bigr)^2 .$$
 
 At each point $\alpha$ the good edges with $\alpha$ removed intersect pairwise, by the rule for
 differences. Fix one of them and group the good pairs $(\alpha,A)$ by a point $\beta\ne\alpha$ of
-$A$ in that fixed edge; there are at most $vp$ groups. Inside a group remove $\alpha$ and $\beta$
+$A$ in that fixed edge. There are at most $vp$ groups. Inside a group remove $\alpha$ and $\beta$
 from each edge. The light remainders intersect pairwise, so fixing one of them bounds their number
 by $k\Delta_3$. For $j$ heavy remainders, the number $e$ of ordered disjoint pairs among them is at
-least $j(j-k\Delta_3)$, so $j\le k\Delta_3+\sqrt e$; and two disjoint heavy remainders have at most
+least $j(j-k\Delta_3)$, so $j\le k\Delta_3+\sqrt e$, and two disjoint heavy remainders have at most
 one common completing pair, because such pairs intersect by Lemma 1 and the rule for $W$ makes them
 a matching. Hence $\sum e\le2(m\eta_2)^2$ over all groups, and Cauchy–Schwarz gives
 
@@ -457,12 +458,12 @@ density at most $\rho_1$ and every triple through $y$ of density at most $\rho_2
 fraction $50/n$ of the pairs is *exceptional*, that is fails $e_y+e_{z'}\le0.04$.
 
 **Rows.** The design of 2.2 is used with the field orders $8,9,11,13,16,17,19,23,25,27,29,31$ that
-are at least $b$; a short integer check adds squares of allowed orders until a full run of the
+are at least $b$. A short integer check adds squares of allowed orders until a full run of the
 smallest square's length is reached, after which every larger number of points is attainable, and it
 tests the loss at the largest $n$ of each block with a fixed $\lfloor n/b\rfloor$. The outcome is
 $n'/n\ge0.984$, which is what is substituted in $I$.
 
-**Records.** Put $\theta_1=n/(n-b^2)$; conditioning two independent rows on being disjoint costs at
+**Records.** Put $\theta_1=n/(n-b^2)$. Conditioning two independent rows on being disjoint costs at
 most $\theta_1$ by a union bound. For a fixed pair $yz$, the expected number of records is at most
 the maximum of the bounds below, which refine 2.6 by using the density bounds $\rho_1,\rho_2$ in the
 case $\zeta=2$.
@@ -471,7 +472,7 @@ case $\zeta=2$.
 - $\zeta=3$: branch on a minimum cover and twice more, which gives at most $3p^2$ triples. Call a
   triple *frequent* if more than $p\binom n{b-3}$ members of $\mathcal I$ contain it. The members
   with no frequent triple cost at most $3p^4\mu_3$. Every frequent triple meets every member, and
-  two frequent triples meet; if they all share a point, allow one more record, and otherwise there
+  two frequent triples meet. If they all share a point, allow one more record, and otherwise there
   are at most $9p$ of them, since at most $3p$ pass through any point and at most $p$ contain any
   fixed pair. Two frequent triples supporting one record meet exactly at the record point, so the
   cost is at most $3p^4\mu_3+\max(1,\theta_1(27p\mu_2)(3p\mu_2)/2)$.
@@ -480,7 +481,7 @@ case $\zeta=2$.
   member avoids $g_2$ and $g_3$, the cost is $1+(2p+b)\mu_2$. If every member contains two of
   $g_1,g_2,g_3$, records occur only at those three points, and at $g_1$ a row through $g_2$ must
   complete $g_1y$, which for a nonexceptional pair has conditional probability at most $\rho_2$ by
-  the triple $g_1g_2y$; with the exposure factors $\varphi_i$ this gives
+  the triple $g_1g_2y$. With the exposure factors $\varphi_i$ this gives
   $3(1-\prod_{i=0}^{b-1}(1-\varphi_i\rho_2))$, and $3$ for exceptional pairs. If neither family has
   a common point, each is covered by at most $b^2$ pairs and at most $b\binom n{b-2}$ of its sets
   use any given point, which costs at most $\theta_1b\mu_2b^2(2\mu_2+n\mu_3)$ outside the cover,
@@ -527,16 +528,16 @@ At least $(k(1-\ell_0)-1)m$ incidences are good. With $\beta_k=0$,
 $\beta_i=\eta_i+(k-i)\beta_{i+1}$ and $X'=v(\beta_3+1/w(5))$, so that $\Delta_3\le1+mX'/v$, the
 group count of 2.7 in the form
 
-$$\frac{\text{good}}{pm}\le pX'-(pX'-2bX'/p)\lambda+\sqrt{2v\lambda}\,\frac{\eta_2}p,\qquad 0\le\lambda\le1, \qquad (3.2)$$
+$$\frac{\text{good}}{pm}\le pX'-(pX'-2bX'/p)\lambda+\sqrt{2v\lambda}\thinspace\frac{\eta_2}p,\qquad 0\le\lambda\le1, \qquad (3.2)$$
 
 where $\lambda$ is the fraction of points whose good link has a common point, gives
 
 $$\frac{k(1-\ell_0)-1}p\le pX'+\frac{\sqrt{8v}}{c+1},$$
 
-and the program verifies the strict reverse at the first open $n$; the other tests weaken as $v$
+and the program verifies the strict reverse at the first open $n$. The other tests weaken as $v$
 grows, because $v/w(i)$ decreases for $i\ge2$ and $s_0$ decreases. So $m\le1$, and with Lemmas 3 and
 4 the induction closes. The program is
-[scripts/astra/verify643c.py](scripts/astra/verify643c.py); see
+[scripts/astra/verify643c.py](scripts/astra/verify643c.py). See
 [scripts/README.md](scripts/README.md).
 
 ## 4. The ends for small k
@@ -549,7 +550,7 @@ $3\le h\le k-2$. Two sharper estimates then close the step.
 
 First, off a fixed $h$-set the remainders of the outside edges through it are **disjoint**, so for
 $j\ge2$ of them the missing degrees add up to at least $jw(h)/2$, while a missing trace can use at
-most $\lfloor p/(k-h)\rfloor$ remainders; hence $\Delta_h\le m\cdot2\lfloor p/(k-h)\rfloor/w(h)$.
+most $\lfloor p/(k-h)\rfloor$ remainders. Hence $\Delta_h\le m\cdot2\lfloor p/(k-h)\rfloor/w(h)$.
 For $k=5$ and $h=3$ two remainders fit into one trace, which gives the better
 $2/(w(3)-\lfloor(v-3)/2\rfloor+1)$. For $3\le i < h$, at most
 $P_i=\lfloor\binom pj/\binom{i-1}j\rfloor$ sets of $k-i$ points inside $p$ points meet pairwise in at
@@ -562,7 +563,7 @@ where the last term is omitted for $h=3$.
 Second, (3.2) with $W$ the whole of $X$ and at least $kq-m\ge pm$ good incidences, after completing
 the square in $\sqrt\lambda$, gives
 
-$$1\le pX-\Bigl(pX-\frac{2bX}p\Bigr)\lambda+\sqrt{2v\lambda}\,\frac{\eta_2}p\le pX+\frac{2v\eta_2^2}{4p^2(pX-2bX/p)} .$$
+$$1\le pX-\Bigl(pX-\frac{2bX}p\Bigr)\lambda+\sqrt{2v\lambda}\thinspace\frac{\eta_2}p\le pX+\frac{2v\eta_2^2}{4p^2(pX-2bX/p)} .$$
 
 For every $n$ and $h$ in question the right side is at most $0.877$, $0.785$, $0.630$ and $0.409$
 for $k=5,6,7,8$, which is the contradiction. The sizes $56,129,290,642$ are exactly where the
@@ -573,7 +574,7 @@ exclusion of an intersection of $k-1$ points fails, so this is where the method 
 The three bounds $n\ge10^6$ for $k=7$, $n\ge60000$ for $k=8$ and $n\ge20000$ for $k=9$ use **no
 hypothesis at $n-1$**, so they do not silently cross the gap below them. The rows, the deletion and
 the record bounds of 2.2 and 2.6 are used with $b$ layers and copies of field order $5,7,7$
-respectively. Every upper bound is frozen at the cutoff; a difference of two varying upper bounds is
+respectively. Every upper bound is frozen at the cutoff, and a difference of two varying upper bounds is
 never taken.
 
 Writing $I_0$ for $I$ with $n'/n$ replaced by $1-bs^2/n$ and $\mathcal R_0$ for the maximum of the
@@ -582,7 +583,7 @@ satisfies $|\mathcal F|/S\le(b+X_0+C_1+\mathcal R_0)/I_0$, since each pair retai
 On a ground set of $N_2$ points with $N_2 < n/a_0$, where $a_0=8$ for $k=7$ and $a_0=3$ otherwise,
 this is replaced by Füredi's bound: an admissible family there has at most $3.5\binom{N_2}p$
 members. That bound is quoted from a secondary source (Pikhurko and Verstraëte) and is the only
-external input anywhere in this repository; it is needed only in this section, and the coarse
+external input anywhere in this repository. It is needed only in this section, and the coarse
 estimate above could replace it for $N_2$ above $375$, $698$ and $1029$ respectively, with
 $\binom{N_2}k\le\binom{N_2}p$ below that.
 
@@ -603,13 +604,18 @@ degree above $0.82S$. The local finish is that of Section 3, with the concave co
 $$2\delta\ge2-2(1-y/p)^p-y(1-y/p)^{p-1}-(1-\alpha)y$$
 
 in place of $g_1$, obtained by comparing the number of points of a random trace in a subset of $U$,
-capped at two, with independent trials; averaging two weights of the population preserves the payoff
+capped at two, with independent trials. Averaging two weights of the population preserves the payoff
 when one position is sampled and decreases it when both are, by concavity. A degree above $0.82S$
 means $\delta < 0.18$, and the inequality of Section 3 then gives $m\le1$. The verification is
 [scripts/astra/ends643c.py](scripts/astra/ends643c.py), whose margins at the three cutoffs are
 $0.026$, $0.078$ and $0.070$. No hypothesis at $n-1$ is used anywhere in this section.
 
 ## 6. What is left
+
+The gaps in the table below are closed by [EXTENSION_K4.md](EXTENSION_K4.md). Its Part I covers
+$k=5,\dots,9$ from $n=56,129,290,642,1404$ on and $k=4$ from $n=126$ on, and its Part II covers
+$k=4$ with $24\le n\le125$. The table records what this file and the earlier texts prove on their
+own.
 
 | $k$ | Proved, here and in the earlier texts | Still open in these explicit bounds |
 |---:|---|---|
@@ -622,7 +628,7 @@ $0.026$, $0.078$ and $0.070$. No hypothesis at $n-1$ is used anywhere in this se
 | 4 | $9$ to $23$ | $n\ge24$ |
 
 We expect the formula and the classification to hold throughout the open ranges, and for each fixed
-$k\ge4$ they are known for all sufficiently large $n$ (Huang, Ma and Yang; Liu), with no explicit
+$k\ge4$ they are known for all sufficiently large $n$ (Huang, Ma and Yang, and Liu), with no explicit
 threshold. For $k=4,5,6$ we have no effective cutoff at all. The open ranges are limits of the
 method, not places where anything is known to fail: no counterexample is known in them, and the
 searches reported in [referees/review_A.md](referees/review_A.md),
@@ -641,18 +647,18 @@ exceeds $0.214$, against the $1-4.03/5=0.194$ that is available. That failure do
 $n$ grows, which is why Sections 3 and 5 replace the step rather than restart it earlier: at the
 first open $n$ for $k=7,8,9$ even the cost of Section 5 already exceeds $k$.
 
-For $k=3$ the formula is false for some $n$; see the remark in PROOF.md, Section 12.
+For $k=3$ the formula is false for some $n$. See the remark in PROOF.md, Section 12.
 
 ## 7. Remarks
 
 **Two proofs.** For $k\ge10^4$, Section 2 and PROOF.md prove the same statement there by different
-routes. Section 2 is shorter, needs no computation, and has one referee; PROOF.md covers $k\ge32$
+routes. Section 2 is shorter, needs no computation, and has one referee, while PROOF.md covers $k\ge32$
 and has two. Neither has been read by a human expert.
 
 **What the computations do.** Sections 3, 4 and 5 are verified in exact arithmetic by
 [scripts/astra/verify643c.py](scripts/astra/verify643c.py) and
 [scripts/astra/ends643c.py](scripts/astra/ends643c.py), which build on
-[scripts/astra/verify643b.py](scripts/astra/verify643b.py); the ranges for $k\le31$ of the latter
+[scripts/astra/verify643b.py](scripts/astra/verify643b.py). The ranges for $k\le31$ of the latter
 are checked a second time by an independently written program,
 [scripts/referee/small_k.py](scripts/referee/small_k.py). Section 2 needs no program.
 [scripts/README.md](scripts/README.md) says which program supports which claim.

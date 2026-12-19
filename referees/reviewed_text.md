@@ -1,11 +1,9 @@
 # #643 | A uniform range for distinct disjoint unions
 
-*This is the text as it was submitted for review, by GPT-6.3 Astra (OpenAI). Edited for publication: file names were changed to those used in this repository, and links to programs that this repository does not carry were turned into plain names. Nothing else was changed, so the statements about the literature are the author's own at the time of writing; [README.md](../README.md) says what we found and what is known. The reports on this text are review_B1.md and review_B2.md. For how to run the programs see [scripts/README.md](../scripts/README.md).*
+*This is the text as it was submitted for review, by GPT-6.3 Astra (OpenAI). Edited for publication: file names were changed to those used in this repository, and links to programs that this repository does not carry were turned into plain names. The displayed formula of the first paragraph was set as inline math, a hyphen before a formula was replaced by a space, and braces inside math were written as `\lbrace` and `\rbrace`, so that GitHub renders them. Nothing else was changed, so the statements about the literature are the author's own at the time of writing, and [README.md](../README.md) says what we found and what is known. The reports on this text are review_B1.md and review_B2.md. For how to run the programs see [scripts/README.md](../scripts/README.md).*
 
 **PROVED** (with finite exact-arithmetic checks). Let $F$ be a family of distinct $k$-subsets of $[n]$ whose unordered pairs of disjoint edges have distinct unions. Then
-\[
- \max |F|= f(n;k)-1=\binom{n-1}{k-1}+\lfloor(n-1)/k\rfloor
-\]
+$\max |F|= f(n;k)-1=\binom{n-1}{k-1}+\lfloor(n-1)/k\rfloor$
 in every row below, always starting at $n=2k+1$.
 
 | $k$ | Last $n$ covered |
@@ -21,7 +19,7 @@ in every row below, always starting at $n=2k+1$.
 **PROVED**. Throughout the table the only maxima up to permutation are the following.
 
 1. A full star at $x$ and a maximum matching on the other points.
-2. Only when $k\mid n$, take type 1, let $Y$ be the $k-1$ points off $x$ unused by the matching, and replace $\{x\}\cup Y$ by $\{a\}\cup Y$ for one point $a$ of the matching.
+2. Only when $k\mid n$, take type 1, let $Y$ be the $k-1$ points off $x$ unused by the matching, and replace $\lbrace x\rbrace \cup Y$ by $\lbrace a\rbrace \cup Y$ for one point $a$ of the matching.
 
 In particular at $(k,n)=(4,9)$ this gives 58 with only type 1, now by a proof independent of the earlier solver.
 
@@ -219,7 +217,7 @@ This can discard a block at once. Remaining single sizes use the full spectral t
 
 Here is the argument giving uniformity in $n$. It uses the bipartite representation and the graph deletion idea of [Huang, Ma and Yang, §§5–6](https://arxiv.org/pdf/2609.37744). We give the details because we need numerical bounds. We allow higher deletion costs and look directly for dense triple links using independent matchings. In particular we do not need to make all common neighbourhoods stars in advance.
 
-Suppose $k\ge32$, $n\ge4k^7/5$ and $|F|=M$. Write $b=k-2$, $P=\binom n2$, $L=b\lfloor n/b\rfloor$. Independently in each of $b$ layers randomly permute the $n$ points and take consecutive disjoint blocks of size $b$, discarding the remainder. The $L$ labelled blocks are called rows. Keep a triple $(A,y,z)$ for row $A$ and unordered point pair $yz$ if $A\cup\{y,z\}\in F$. Call rows compatible if they intersect. They have at most $b^2$ compatible neighbours each and any pairwise compatible collection has size at most $b$.
+Suppose $k\ge32$, $n\ge4k^7/5$ and $|F|=M$. Write $b=k-2$, $P=\binom n2$, $L=b\lfloor n/b\rfloor$. Independently in each of $b$ layers randomly permute the $n$ points and take consecutive disjoint blocks of size $b$, discarding the remainder. The $L$ labelled blocks are called rows. Keep a triple $(A,y,z)$ for row $A$ and unordered point pair $yz$ if $A\cup\lbrace y,z\rbrace \in F$. Call rows compatible if they intersect. They have at most $b^2$ compatible neighbours each and any pairwise compatible collection has size at most $b$.
 
 Use repeatedly the observation that for two disjoint, nonempty equal-sized sets the family of their common completions in $F$ is intersecting. Two disjoint completions would give two decompositions of the same union. In particular the graph of common pairs for two incompatible rows is a star (possibly empty) or a triangle.
 
@@ -412,7 +410,7 @@ The first logarithmic term decreases for $k\ge300$ by differentiation, as does $
 
 ## Assembly, equality and the strict upper bound — PROVED
 
-For $k=4,5$ start immediately after $2k$. For $k\ge6$ use [reviewed_text_base_range.md](reviewed_text_base_range.md) through $3k$, including its separate arithmetic check. Proceed by induction in $n$. For $k\le8$ the finite tests (C)–(G) with their refinements suffice through the endpoints in the table. For $9\le k<300$, put $v_0=530,680,820,1000$ for the first four uniformities and $v_0=k^3$ thereafter. The finite count inside unions covers $n\le v_0$. The spectral interval checks from $n=v_0+1$ through the table endpoint for $k<32$, or through $\lceil4k^7/5\rceil$ for $32\le k<300$, give the first or third regime of the large-$v$ argument. For $k\ge300$ the preceding infinite-tail proof replaces these computations. For every $k\ge32$ the random matching proof covers $n\ge4k^7/5$ via the second regime. This gives $m\le1$ for a centre at size $M$ in each inductive step.
+For $k=4,5$ start immediately after $2k$. For $k\ge6$ use [reviewed_text_base_range.md](reviewed_text_base_range.md) through $3k$, including its separate arithmetic check. Proceed by induction in $n$. For $k\le8$ the finite tests (C)–(G) with their refinements suffice through the endpoints in the table. For $9\le k<300$, put $v_0=530,680,820,1000$ for the first four uniformities and $v_0=k^3$ thereafter. The finite count inside unions covers $n\le v_0$. The spectral interval checks from $n=v_0+1$ through the table endpoint for $k<32$, or through $\lceil4k^7/5\rceil$ for $32\le k<300$, give the first or third regime of the large $v$ argument. For $k\ge300$ the preceding infinite-tail proof replaces these computations. For every $k\ge32$ the random matching proof covers $n\ge4k^7/5$ via the second regime. This gives $m\le1$ for a centre at size $M$ in each inductive step.
 
 If $m=0$ the outside edges are disjoint. If $m=1$ there are $r+1$ of them, hence an intersecting pair. Every intersecting pair meets in one point and the unique missing trace $Y$ is one of the two differences. Only one outside edge can contain $Y$, since $k-1>1$. All other edges form a matching, and at most one meets the exceptional edge since each meeting must use its same point off $Y$. Thus the outside edges occupy $(r+1)k-1$ points, forcing $k\mid n$ and type 2.
 
@@ -422,7 +420,7 @@ If $M+1$ edges were possible, each single deletion would give one of the two typ
 
 ## Reproduction — COMPUTED
 
-Use Python 3.10 or later in this directory, without external packages. Run the original `python3 verify643.py` as in the previous report. Run `python3 verify643b.py` for this proof. [verify643b.py](../scripts/astra/verify643b.py) implements single sizes, the union tests and interval splitting. [ranges643b.py](../scripts/astra/ranges643b.py) drives those checks, the shortcut (H), the spectral bridge, and the numerical part of the large-$v$ argument. The scripts use integers and fractions (floats only for diagnostics on failure), with no optimisation oracle. Output is
+Use Python 3.10 or later in this directory, without external packages. Run the original `python3 verify643.py` as in the previous report. Run `python3 verify643b.py` for this proof. [verify643b.py](../scripts/astra/verify643b.py) implements single sizes, the union tests and interval splitting. [ranges643b.py](../scripts/astra/ranges643b.py) drives those checks, the shortcut (H), the spectral bridge, and the numerical part of the large $v$ argument. The scripts use integers and fractions (floats only for diagnostics on failure), with no optimisation oracle. Output is
 
 ~~~text
 4 23
