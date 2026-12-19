@@ -1,0 +1,4 @@
+parameter pairs 19885
+pairs needing local count 14
+individual q checks 558
+OK

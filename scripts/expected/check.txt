@@ -1,0 +1,6 @@
+A. 32 <= k < 200, 2k < n <= 3k: ok, 19404 pairs (k,n), (5.4) used for 19068
+B. 32 <= k < 300, 3k < n <= k^3: m <= 1, 5675 intervals
+C. 32 <= k < 300, k^3 < n <= ceil(4k^7/5): q <= S/1000, 8094 intervals
+D. 32 <= k < 300, right side of (8.5) at most 0.3979 in case I (k = 32) and 0.9740 in case II (k = 32), left side at least 0.9969
+E. Section 9 at k = 32: no common point 0.00324, common point 0.15686, Chebyshev 0.38238, kq/S 1.63934
+E. constants of Section 9 for 32 <= k <= 400, closed estimates for sampled k >= 200: ok

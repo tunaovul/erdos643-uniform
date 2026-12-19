@@ -1,0 +1,6 @@
+4 first unclosed 24 upper thousandths 0
+5 first unclosed 56 upper thousandths 877
+6 first unclosed 129 upper thousandths 785
+7 first unclosed 290 upper thousandths 630
+8 first unclosed 642 upper thousandths 409
+10..31 all n, minimum matching margin > 0.039
