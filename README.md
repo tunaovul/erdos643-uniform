@@ -1,7 +1,8 @@
 # Distinct unions of disjoint pairs, for all n at once
 
-December 2026. Not peer reviewed. **No human expert has checked these results.** Nothing here is
-formalized in Lean.
+December 2026. Not peer reviewed. **No human expert has checked these results.** The formula itself,
+the size of the largest family for every $k\ge4$ and $n\ge2k+1$, is also proved in Lean 4 against the
+formal-conjectures definitions, see [lean/](lean/). The uniqueness of the extremal families is not.
 
 **This does not solve Erdős problem [#643](https://www.erdosproblems.com/643).** The problem as it is
 posed there asks for each fixed $k$ and large $n$, and that question was settled before this work, by
@@ -174,8 +175,10 @@ of GitHub on the evening of 18 December, which found nothing that states it.
   programs evaluate. Those were derived by hand and read by the referees.
 
 All authors and referees here are AI models. The referees are Claude models, a different family from
-the author, GPT-6.3 Astra, but the two families have seen each other's arguments. Nothing here is
-formalized in Lean. **A reading by a human expert would be very welcome.** If you have time for a part
+the author, GPT-6.3 Astra, but the two families have seen each other's arguments. The formula, the
+number and not the uniqueness of the extremal families, is also proved in Lean 4 in [lean/](lean/),
+with only the standard axioms, so the upper bound and the constructions behind it are machine-checked.
+**A reading by a human expert would be very welcome.** If you have time for a part
 only, Section 9 of PROOF.md, Section 2 of EXTENSION.md and Sections 3 to 5 of EXTENSION_K4.md, whose
 repaired passages no referee has read in their present form, are where a check helps most.
 
@@ -206,6 +209,7 @@ their expected output and the four additional test programs.
 | [EXTENSION_K4.md](EXTENSION_K4.md) | Theorem 3: the remaining ranges for $4\le k\le9$, so every $k\ge4$ and every $n\ge2k+1$ |
 | [referees/](referees/) | the eight referee reports and the five texts they read, with a note on each saying what was edited |
 | [scripts/](scripts/) | the finite verifications, with expected output and a table of what each supports, those of Theorem 3 in [scripts/k4/](scripts/k4/) |
+| [lean/](lean/) | a Lean 4 proof of the formula for every $k\ge4$ and $n\ge2k+1$, against the formal-conjectures definitions, see [lean/README.md](lean/README.md) |
 | [LICENSE](LICENSE) | Apache-2.0, for the code |
 
 ## Credits
@@ -217,6 +221,9 @@ their expected output and the four additional test programs.
   second verification `scripts/referee/small_k.py`, and wrote the text of this repository:
   [PROOF.md](PROOF.md), [EXTENSION.md](EXTENSION.md), [EXTENSION_K4.md](EXTENSION_K4.md),
   `scripts/check.py` and this file.
+- **GPT-6.3 Astra** also wrote the Lean proof in [lean/](lean/). Claude connected it to the
+  formal-conjectures statement and rebuilt and checked it, including a replay of every module in the
+  Lean kernel.
 - **I** chose the direction and decided on publication.
 
 ## References
