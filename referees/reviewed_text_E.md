@@ -596,8 +596,8 @@ Take each integer $d_x$ from $\lceil4M/n\rceil$ to $S-1$, omitting those with $z
 **Loss for fixed $w,h$.** Set $Z=\lambda\max(w,h)$ and $A=\max(a,tZ)$. The loss for (12) may be taken as
 \[
  L_{wh}=\min\left\{
- \operatorname{flex}(\lambda\max(h,2),\lambda,4\lambda-2w\lambda,A,c,J),
- \operatorname{flex}(\max(Z,1/2),\lambda,0,A,c,J)-cw\lambda
+ \mathrm{flex}(\lambda\max(h,2),\lambda,4\lambda-2w\lambda,A,c,J),
+ \mathrm{flex}(\max(Z,1/2),\lambda,0,A,c,J)-cw\lambda
  \right\}.
 \]
 The first expression uses the graph off $x$. The second uses the whole graph, which has normalized size larger by $w\lambda$. Both use the same weight.
