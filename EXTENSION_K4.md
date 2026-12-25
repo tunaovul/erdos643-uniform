@@ -777,8 +777,8 @@ Take each integer $d_x$ from $\lceil4M/n\rceil$ to $S-1$, omitting those with $`
 
 $$
  L_{wh}=\min\left\lbrace 
- \operatorname{flex}(\lambda\max(h,2),\lambda,4\lambda-2w\lambda,A,c,J),
- \operatorname{flex}(\max(Z,1/2),\lambda,0,A,c,J)-cw\lambda
+ \mathrm{flex}(\lambda\max(h,2),\lambda,4\lambda-2w\lambda,A,c,J),
+ \mathrm{flex}(\max(Z,1/2),\lambda,0,A,c,J)-cw\lambda
  \right\rbrace .
 $$
 
